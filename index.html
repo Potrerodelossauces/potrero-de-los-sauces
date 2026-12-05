@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Potrero de los Sauces</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -18,7 +17,7 @@ nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
 .small{color:#c6ad7b;letter-spacing:4px;font-size:12px}
 h1{font-size:clamp(42px,7vw,76px);margin:25px 0}
 .hero p,.description{font-size:18px;line-height:1.8;color:#d4dbd6}
-.btn,.booking-button{display:inline-block;background:#c6ad7b;color:#111;padding:16px 27px;margin-top:30px;text-decoration:none;font-weight:bold;font-size:12px;border:0;cursor:pointer}
+.btn,.booking-button{display:inline-block;background:#c6ad7b;color:#111;padding:15px 22px;margin-top:20px;text-decoration:none;font-weight:bold;font-size:12px;border:0;cursor:pointer}
 section{padding:85px 9%}
 h2{font-size:38px;font-weight:400;margin:20px 0}
 .dark{background:#1b2721}
@@ -32,18 +31,25 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .booking-box{max-width:850px;margin:40px auto 0;background:#1b2721;padding:30px;border:1px solid #435046}
 .booking-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .field label{display:block;color:#c6ad7b;font-size:12px;margin-bottom:10px;letter-spacing:1px}
-.field input,.field select,.admin-input{width:100%;padding:14px;background:#27352d;border:1px solid #59675d;color:white;font-size:15px}
+.field input,.field select,.admin-input{width:100%;padding:13px;background:#27352d;border:1px solid #59675d;color:white;font-size:14px}
 .booking-result{margin-top:25px;padding:22px;background:#27352d;line-height:1.8}
 .booking-result strong{color:#c6ad7b}
-.note{color:#aeb8b0;font-size:12px;margin-top:18px;line-height:1.7}
-.admin-access{display:inline-block;margin-top:15px;color:#8d9a90;font-size:11px;text-decoration:none}
-.admin-panel{display:none;background:#17221b;padding:30px;margin-top:25px;border:1px solid #59675d}
-.admin-panel h3{font-weight:400;margin-bottom:15px}
+.note{color:#aeb8b0;font-size:12px;margin-top:15px;line-height:1.7}
+.admin-access{display:inline-block;margin-top:18px;color:#aeb8b0;font-size:11px;text-decoration:none}
+.admin-panel{display:none;background:#17221b;padding:25px;margin-top:25px;border:1px solid #59675d}
+.admin-panel h3{font-weight:400;margin:15px 0}
+.admin-panel h4{font-weight:400;color:#c6ad7b;margin-bottom:15px}
 .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.rate-row{background:#27352d;padding:12px}
-.rate-row label{display:block;font-size:12px;color:#c6ad7b;margin-bottom:8px}
+.rate-row,.admin-card{background:#27352d;padding:14px;margin-bottom:10px}
+.rate-row label,.admin-card label{display:block;font-size:12px;color:#c6ad7b;margin-bottom:8px}
 .rate-row input{width:100%;padding:10px;background:#111815;color:white;border:1px solid #59675d}
+.admin-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}
+.admin-form .field{margin-bottom:5px}
+.admin-list{margin-top:15px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#27352d;padding:13px;margin:8px 0;font-size:13px;flex-wrap:wrap}
+.admin-item button{background:#69443e;color:white;border:0;padding:9px 12px;cursor:pointer}
 .admin-message{font-size:13px;line-height:1.6;margin-top:15px;color:#d4dbd6}
+.admin-section{border-top:1px solid #435046;margin-top:30px;padding-top:20px}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
 .modal-content{width:100%;max-width:420px;background:#1b2721;padding:30px;border:1px solid #59675d}
 .modal-content h3{font-weight:400;margin-bottom:20px}
@@ -51,6 +57,7 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
 .modal-actions button{padding:13px 18px;border:0;cursor:pointer;background:#c6ad7b;color:#111;font-weight:bold}
 .close-button{background:#435046!important;color:white!important}
+.admin-button{padding:12px 17px;background:#c6ad7b;color:#111;border:0;font-weight:bold;cursor:pointer;margin-top:10px}
 @media(max-width:700px){
 .cards{grid-template-columns:1fr}
 header{display:block}
@@ -59,14 +66,13 @@ nav a{margin-right:12px;margin-left:0}
 .hero{min-height:550px}
 section{padding:65px 7%}
 .booking-box{padding:18px}
-.booking-fields,.admin-grid{grid-template-columns:1fr}
+.booking-fields,.admin-grid,.admin-form{grid-template-columns:1fr}
 h2{font-size:30px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="logo">POTRERO DE LOS SAUCES</div>
 <nav>
@@ -90,7 +96,6 @@ h2{font-size:30px}
 <div class="small">ALOJAMIENTO</div>
 <h2>Tu lugar para desconectar.</h2>
 <p class="description">Una casa pensada para compartir, descansar y disfrutar. Piscina, amplios espacios, vistas al paisaje y capacidad para hasta 12 personas.</p>
-
 <div class="cards">
 <div class="card">
 <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Diseño y confort">
@@ -110,7 +115,7 @@ h2{font-size:30px}
 </div>
 </section>
 
-<section class="calendar-section" id="reservas">
+<section id="reservas">
 <div class="small">PLANIFICÁ TU ESTADÍA</div>
 <h2>Tu próxima estadía comienza acá.</h2>
 <p class="description">Elegí tus fechas y la cantidad de personas para consultar el valor de tu estadía.</p>
@@ -128,26 +133,16 @@ h2{font-size:30px}
 <div class="field">
 <label for="guests">CANTIDAD DE PERSONAS</label>
 <select id="guests">
-<option value="1">1 persona</option>
-<option value="2">2 personas</option>
-<option value="3">3 personas</option>
-<option value="4">4 personas</option>
-<option value="5">5 personas</option>
-<option value="6">6 personas</option>
-<option value="7">7 personas</option>
-<option value="8">8 personas</option>
-<option value="9">9 personas</option>
-<option value="10">10 personas</option>
-<option value="11">11 personas</option>
-<option value="12">12 personas</option>
+<option value="1">1 persona</option><option value="2">2 personas</option>
+<option value="3">3 personas</option><option value="4">4 personas</option>
+<option value="5">5 personas</option><option value="6">6 personas</option>
+<option value="7">7 personas</option><option value="8">8 personas</option>
+<option value="9">9 personas</option><option value="10">10 personas</option>
+<option value="11">11 personas</option><option value="12">12 personas</option>
 </select>
 </div>
 </div>
-
-<div class="booking-result" id="quoteResult">
-Seleccioná las fechas y la cantidad de personas para consultar el precio.
-</div>
-
+<div class="booking-result" id="quoteResult">Seleccioná las fechas y la cantidad de personas para consultar el precio.</div>
 <button class="booking-button" id="calculateButton">CALCULAR MI ESTADÍA</button>
 <a class="booking-button" id="whatsappBooking" href="#" style="display:none">CONSULTAR POR WHATSAPP</a>
 <p class="note">El cálculo es orientativo y no confirma una reserva. La estadía queda sujeta a confirmación.</p>
@@ -158,12 +153,70 @@ Seleccioná las fechas y la cantidad de personas para consultar el precio.
 </div>
 
 <div class="admin-panel" id="adminPanel">
-<h3>Administración de tarifas</h3>
-<p class="note">Cargá el precio por noche según la cantidad de huéspedes. Los importes se expresan en pesos argentinos.</p>
+<h3>Panel privado de administración</h3>
+<p class="note">Desde acá podés administrar las tarifas y condiciones del alojamiento.</p>
+
+<div class="admin-section">
+<h4>1. TARIFAS BASE POR NÚMERO DE HUÉSPEDES</h4>
+<p class="note">Cada importe es el precio por noche de la casa completa para esa cantidad de personas.</p>
 <div class="admin-grid" id="ratesGrid"></div>
-<button class="booking-button" id="saveRates">GUARDAR TARIFAS</button>
-<button class="booking-button" id="logoutButton" style="background:#435046;color:white">CERRAR SESIÓN</button>
+<button class="admin-button" id="saveRates">GUARDAR TARIFAS</button>
+</div>
+
+<div class="admin-section">
+<h4>2. TEMPORADAS</h4>
+<p class="note">Definí el nombre, el período, el porcentaje de ajuste y el mínimo de noches.</p>
+<div class="admin-form">
+<div class="field"><label>NOMBRE DE TEMPORADA</label><input class="admin-input" id="seasonName" placeholder="Ej. Temporada alta"></div>
+<div class="field"><label>PORCENTAJE DE AJUSTE</label><input class="admin-input" id="seasonPercent" type="number" step="0.01" value="0"></div>
+<div class="field"><label>FECHA DE INICIO</label><input class="admin-input" id="seasonStart" type="date"></div>
+<div class="field"><label>FECHA DE FINALIZACIÓN</label><input class="admin-input" id="seasonEnd" type="date"></div>
+<div class="field"><label>MÍNIMO DE NOCHES</label><input class="admin-input" id="seasonMinimum" type="number" min="1" value="1"></div>
+</div>
+<button class="admin-button" id="addSeason">AGREGAR TEMPORADA</button>
+<div class="admin-list" id="seasonsList"></div>
+</div>
+
+<div class="admin-section">
+<h4>3. FECHAS ESPECIALES</h4>
+<p class="note">Podés configurar un precio fijo o un porcentaje adicional para una fecha. Si dejás huéspedes sin seleccionar, la condición se aplicará como regla general para esa fecha.</p>
+<div class="admin-form">
+<div class="field"><label>FECHA ESPECIAL</label><input class="admin-input" id="specialDate" type="date"></div>
+<div class="field"><label>NOMBRE / MOTIVO</label><input class="admin-input" id="specialNotes" placeholder="Ej. Navidad"></div>
+<div class="field"><label>HUÉSPEDES (OPCIONAL)</label>
+<select class="admin-input" id="specialGuests">
+<option value="">Todas las cantidades</option>
+<option value="1">1 persona</option><option value="2">2 personas</option>
+<option value="3">3 personas</option><option value="4">4 personas</option>
+<option value="5">5 personas</option><option value="6">6 personas</option>
+<option value="7">7 personas</option><option value="8">8 personas</option>
+<option value="9">9 personas</option><option value="10">10 personas</option>
+<option value="11">11 personas</option><option value="12">12 personas</option>
+</select></div>
+<div class="field"><label>PRECIO FIJO POR NOCHE (OPCIONAL)</label><input class="admin-input" id="specialPrice" type="number" min="0" placeholder="Dejar vacío si no corresponde"></div>
+<div class="field"><label>PORCENTAJE DE AJUSTE</label><input class="admin-input" id="specialPercent" type="number" step="0.01" value="0"></div>
+<div class="field"><label>MÍNIMO DE NOCHES</label><input class="admin-input" id="specialMinimum" type="number" min="1" value="1"></div>
+<div class="field"><label>¿CERRAR ESTA FECHA?</label><select class="admin-input" id="specialClosed"><option value="false">No</option><option value="true">Sí</option></select></div>
+</div>
+<button class="admin-button" id="addSpecial">AGREGAR FECHA ESPECIAL</button>
+<div class="admin-list" id="specialDatesList"></div>
+</div>
+
+<div class="admin-section">
+<h4>4. DESCUENTOS POR ESTADÍA</h4>
+<p class="note">Definí cuántas noches como mínimo debe durar una estadía para recibir un descuento.</p>
+<div class="admin-form">
+<div class="field"><label>MÍNIMO DE NOCHES</label><input class="admin-input" id="discountNights" type="number" min="1" placeholder="Ej. 7"></div>
+<div class="field"><label>DESCUENTO PORCENTUAL</label><input class="admin-input" id="discountPercent" type="number" min="0" max="100" step="0.01" placeholder="Ej. 10"></div>
+</div>
+<button class="admin-button" id="addDiscount">AGREGAR DESCUENTO</button>
+<div class="admin-list" id="discountsList"></div>
+</div>
+
+<div class="admin-section">
+<button class="admin-button" id="logoutButton" style="background:#435046;color:white">CERRAR SESIÓN</button>
 <div class="admin-message" id="adminMessage"></div>
+</div>
 </div>
 </section>
 
@@ -212,232 +265,229 @@ Potrero de Garay · Córdoba · Argentina
 </div>
 
 <script>
-// CONEXIÓN CON SUPABASE
 const SUPABASE_URL = "https://qefkrktlxzergifxpsrl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9LVlF0qeA-i95RP0vCmeeg_PrCjqF0h";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let tarifas = {};
 let administrador = false;
+const formatoPesos = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
 
-const formatoPesos = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  maximumFractionDigits: 0
-});
+function mensaje(id,texto){document.getElementById(id).textContent=texto;}
 
-function mostrarMensaje(id, mensaje) {
-  document.getElementById(id).textContent = mensaje;
+async function cargarTarifas(){
+ const {data,error}=await supabaseClient.from("nightly_rates").select("guest_count,price").order("guest_count");
+ if(error){console.error(error);return;}
+ tarifas={};
+ data.forEach(x=>tarifas[x.guest_count]=Number(x.price));
+ dibujarTarifas();
 }
 
-async function cargarTarifas() {
-  const resultado = await supabaseClient
-    .from("nightly_rates")
-    .select("guest_count, price, currency")
-    .order("guest_count");
-
-  if (resultado.error) {
-    console.error(resultado.error);
-    return;
-  }
-
-  tarifas = {};
-  resultado.data.forEach(item => {
-    tarifas[item.guest_count] = Number(item.price);
-  });
-
-  dibujarTarifas();
+function dibujarTarifas(){
+ const grid=document.getElementById("ratesGrid");
+ grid.innerHTML="";
+ for(let p=1;p<=12;p++){
+  const fila=document.createElement("div");
+  fila.className="rate-row";
+  const label=document.createElement("label");
+  label.textContent=p+(p===1?" persona · por noche":" personas · por noche");
+  const input=document.createElement("input");
+  input.type="number";input.min="0";input.step="1";input.id="rate"+p;
+  input.placeholder="Precio en pesos";input.value=tarifas[p]??"";
+  fila.append(label,input);grid.appendChild(fila);
+ }
 }
 
-function dibujarTarifas() {
-  const grid = document.getElementById("ratesGrid");
-  grid.innerHTML = "";
-
-  for (let personas = 1; personas <= 12; personas++) {
-    const fila = document.createElement("div");
-    fila.className = "rate-row";
-
-    const etiqueta = document.createElement("label");
-    etiqueta.textContent = personas + (personas === 1 ? " persona · por noche" : " personas · por noche");
-
-    const campo = document.createElement("input");
-    campo.type = "number";
-    campo.min = "0";
-    campo.step = "1";
-    campo.id = "rate" + personas;
-    campo.placeholder = "Precio en pesos";
-    campo.value = tarifas[personas] ?? "";
-
-    fila.appendChild(etiqueta);
-    fila.appendChild(campo);
-    grid.appendChild(fila);
+async function guardarTarifas(){
+ const registros=[];
+ for(let p=1;p<=12;p++){
+  const valor=document.getElementById("rate"+p).value;
+  if(valor===""||!Number.isFinite(Number(valor))||Number(valor)<0){
+   mensaje("adminMessage","Completá un precio válido para cada cantidad de personas.");return;
   }
+  registros.push({guest_count:p,price:Number(valor),currency:"ARS"});
+ }
+ const {error}=await supabaseClient.from("nightly_rates").upsert(registros,{onConflict:"guest_count"});
+ if(error){mensaje("adminMessage","Error al guardar tarifas: "+error.message);return;}
+ await cargarTarifas();mensaje("adminMessage","Tarifas guardadas correctamente.");
 }
 
-async function guardarTarifas() {
-  if (!administrador) return;
-
-  mostrarMensaje("adminMessage", "Guardando tarifas...");
-
-  const registros = [];
-
-  for (let personas = 1; personas <= 12; personas++) {
-    const valor = document.getElementById("rate" + personas).value;
-
-    if (valor === "" || !Number.isFinite(Number(valor)) || Number(valor) < 0) {
-      mostrarMensaje("adminMessage", "Completá un precio válido para cada cantidad de personas.");
-      return;
-    }
-
-    registros.push({
-      guest_count: personas,
-      price: Number(valor),
-      currency: "ARS"
-    });
-  }
-
-  const resultado = await supabaseClient
-    .from("nightly_rates")
-    .upsert(registros, { onConflict: "guest_count" });
-
-  if (resultado.error) {
-    console.error(resultado.error);
-    mostrarMensaje("adminMessage", "No se pudieron guardar las tarifas: " + resultado.error.message);
-    return;
-  }
-
-  await cargarTarifas();
-  mostrarMensaje("adminMessage", "Las 12 tarifas se guardaron correctamente.");
-  calcularEstadia();
+async function cargarTemporadas(){
+ const {data,error}=await supabaseClient.from("seasons").select("*").order("start_date");
+ if(error){mensaje("adminMessage","No se pudieron cargar las temporadas: "+error.message);return;}
+ const lista=document.getElementById("seasonsList");lista.innerHTML="";
+ data.forEach(s=>{
+  const item=document.createElement("div");item.className="admin-item";
+  const texto=document.createElement("span");
+  texto.textContent=s.name+" · "+s.start_date+" al "+s.end_date+" · Ajuste: "+s.adjustment_percent+"% · Mínimo: "+s.minimum_nights+" noches";
+  const borrar=document.createElement("button");borrar.textContent="ELIMINAR";
+  borrar.addEventListener("click",()=>eliminarRegistro("seasons",s.id,cargarTemporadas));
+  item.append(texto,borrar);lista.appendChild(item);
+ });
+ if(!data.length)lista.textContent="Todavía no agregaste temporadas.";
 }
 
-async function ingresarAdministrador() {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-
-  if (!email || !password) {
-    mostrarMensaje("loginMessage", "Ingresá tu correo y contraseña.");
-    return;
-  }
-
-  mostrarMensaje("loginMessage", "Verificando acceso...");
-
-  const acceso = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (acceso.error) {
-    mostrarMensaje("loginMessage", "No se pudo iniciar sesión. Revisá el correo y la contraseña.");
-    return;
-  }
-
-  const permiso = await supabaseClient.rpc("is_admin");
-
-  if (permiso.error || permiso.data !== true) {
-    await supabaseClient.auth.signOut();
-    mostrarMensaje("loginMessage", "Este usuario no tiene permisos de administrador.");
-    return;
-  }
-
-  administrador = true;
-  document.getElementById("loginModal").style.display = "none";
-  document.getElementById("adminPanel").style.display = "block";
-  await cargarTarifas();
-  mostrarMensaje("adminMessage", "Sesión iniciada. Ya podés administrar las tarifas.");
+async function agregarTemporada(){
+ const name=document.getElementById("seasonName").value.trim();
+ const start_date=document.getElementById("seasonStart").value;
+ const end_date=document.getElementById("seasonEnd").value;
+ const adjustment_percent=Number(document.getElementById("seasonPercent").value);
+ const minimum_nights=Number(document.getElementById("seasonMinimum").value);
+ if(!name||!start_date||!end_date||end_date<start_date||minimum_nights<1){
+  mensaje("adminMessage","Revisá el nombre, las fechas y el mínimo de noches de la temporada.");return;
+ }
+ const {error}=await supabaseClient.from("seasons").insert({name,start_date,end_date,adjustment_percent,minimum_nights,enabled:true});
+ if(error){mensaje("adminMessage","No se pudo guardar la temporada: "+error.message);return;}
+ document.getElementById("seasonName").value="";
+ document.getElementById("seasonPercent").value="0";
+ document.getElementById("seasonStart").value="";
+ document.getElementById("seasonEnd").value="";
+ document.getElementById("seasonMinimum").value="1";
+ await cargarTemporadas();mensaje("adminMessage","Temporada agregada correctamente.");
 }
 
-async function cerrarSesion() {
+async function cargarFechasEspeciales(){
+ const {data,error}=await supabaseClient.from("date_adjustments").select("*").order("special_date");
+ if(error){mensaje("adminMessage","No se pudieron cargar las fechas especiales: "+error.message);return;}
+ const lista=document.getElementById("specialDatesList");lista.innerHTML="";
+ data.forEach(s=>{
+  const item=document.createElement("div");item.className="admin-item";
+  const texto=document.createElement("span");
+  let detalle=s.price_override!==null?"Precio fijo: "+formatoPesos.format(s.price_override):"Ajuste: "+s.adjustment_percent+"%";
+  texto.textContent=s.special_date+" · "+(s.notes||"Fecha especial")+" · "+(s.guest_count===null?"Todas las cantidades":s.guest_count+" huéspedes")+" · "+detalle+" · Mínimo: "+s.minimum_nights+" noches"+(s.closed?" · CERRADA":"");
+  const borrar=document.createElement("button");borrar.textContent="ELIMINAR";
+  borrar.addEventListener("click",()=>eliminarRegistro("date_adjustments",s.id,cargarFechasEspeciales));
+  item.append(texto,borrar);lista.appendChild(item);
+ });
+ if(!data.length)lista.textContent="Todavía no agregaste fechas especiales.";
+}
+
+async function agregarFechaEspecial(){
+ const special_date=document.getElementById("specialDate").value;
+ const notes=document.getElementById("specialNotes").value.trim();
+ const guestValue=document.getElementById("specialGuests").value;
+ const priceValue=document.getElementById("specialPrice").value;
+ const guest_count=guestValue===""?null:Number(guestValue);
+ const price_override=priceValue===""?null:Number(priceValue);
+ const adjustment_percent=Number(document.getElementById("specialPercent").value);
+ const minimum_nights=Number(document.getElementById("specialMinimum").value);
+ const closed=document.getElementById("specialClosed").value==="true";
+ if(!special_date||minimum_nights<1||(price_override!==null&&price_override<0)){
+  mensaje("adminMessage","Revisá la fecha, el precio y el mínimo de noches.");return;
+ }
+ const registro={special_date,notes,guest_count,price_override,adjustment_percent,minimum_nights,closed};
+ const {error}=await supabaseClient.from("date_adjustments").insert(registro);
+ if(error){mensaje("adminMessage","No se pudo guardar la fecha especial: "+error.message);return;}
+ document.getElementById("specialDate").value="";
+ document.getElementById("specialNotes").value="";
+ document.getElementById("specialGuests").value="";
+ document.getElementById("specialPrice").value="";
+ document.getElementById("specialPercent").value="0";
+ document.getElementById("specialMinimum").value="1";
+ document.getElementById("specialClosed").value="false";
+ await cargarFechasEspeciales();mensaje("adminMessage","Fecha especial guardada correctamente.");
+}
+
+async function cargarDescuentos(){
+ const {data,error}=await supabaseClient.from("stay_discounts").select("*").order("minimum_nights");
+ if(error){mensaje("adminMessage","No se pudieron cargar los descuentos: "+error.message);return;}
+ const lista=document.getElementById("discountsList");lista.innerHTML="";
+ data.forEach(d=>{
+  const item=document.createElement("div");item.className="admin-item";
+  const texto=document.createElement("span");
+  texto.textContent="Desde "+d.minimum_nights+" noches · Descuento: "+d.discount_percent+"%"+(d.enabled?"":" · Desactivado");
+  const borrar=document.createElement("button");borrar.textContent="ELIMINAR";
+  borrar.addEventListener("click",()=>eliminarRegistro("stay_discounts",d.id,cargarDescuentos));
+  item.append(texto,borrar);lista.appendChild(item);
+ });
+ if(!data.length)lista.textContent="Todavía no agregaste descuentos.";
+}
+
+async function agregarDescuento(){
+ const minimum_nights=Number(document.getElementById("discountNights").value);
+ const discount_percent=Number(document.getElementById("discountPercent").value);
+ if(!Number.isInteger(minimum_nights)||minimum_nights<1||!Number.isFinite(discount_percent)||discount_percent<0||discount_percent>100){
+  mensaje("adminMessage","Ingresá un mínimo de noches válido y un descuento entre 0 y 100%.");return;
+ }
+ const {error}=await supabaseClient.from("stay_discounts").upsert({minimum_nights,discount_percent,enabled:true},{onConflict:"minimum_nights"});
+ if(error){mensaje("adminMessage","No se pudo guardar el descuento: "+error.message);return;}
+ document.getElementById("discountNights").value="";
+ document.getElementById("discountPercent").value="";
+ await cargarDescuentos();mensaje("adminMessage","Descuento guardado correctamente.");
+}
+
+async function eliminarRegistro(tabla,id,recargar){
+ if(!confirm("¿Querés eliminar este registro?"))return;
+ const {error}=await supabaseClient.from(tabla).delete().eq("id",id);
+ if(error){mensaje("adminMessage","No se pudo eliminar: "+error.message);return;}
+ await recargar();mensaje("adminMessage","Registro eliminado.");
+}
+
+async function ingresarAdministrador(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ if(!email||!password){mensaje("loginMessage","Ingresá tu correo y contraseña.");return;}
+ mensaje("loginMessage","Verificando acceso...");
+ const acceso=await supabaseClient.auth.signInWithPassword({email,password});
+ if(acceso.error){mensaje("loginMessage","No se pudo iniciar sesión. Revisá el correo y la contraseña.");return;}
+ const permiso=await supabaseClient.rpc("is_admin");
+ if(permiso.error||permiso.data!==true){
   await supabaseClient.auth.signOut();
-  administrador = false;
-  document.getElementById("adminPanel").style.display = "none";
-  mostrarMensaje("adminMessage", "");
+  mensaje("loginMessage","Este usuario no tiene permisos de administrador.");return;
+ }
+ administrador=true;
+ document.getElementById("loginModal").style.display="none";
+ document.getElementById("adminPanel").style.display="block";
+ await Promise.all([cargarTarifas(),cargarTemporadas(),cargarFechasEspeciales(),cargarDescuentos()]);
+ mensaje("adminMessage","Sesión iniciada. Panel privado habilitado.");
 }
 
-function calcularEstadia() {
-  const ingresoTexto = document.getElementById("checkin").value;
-  const salidaTexto = document.getElementById("checkout").value;
-  const personas = Number(document.getElementById("guests").value);
-  const resultado = document.getElementById("quoteResult");
-  const botonWhatsApp = document.getElementById("whatsappBooking");
-
-  botonWhatsApp.style.display = "none";
-
-  if (!ingresoTexto || !salidaTexto) {
-    resultado.textContent = "Seleccioná la fecha de ingreso y la fecha de salida.";
-    return;
-  }
-
-  const ingreso = new Date(ingresoTexto + "T12:00:00");
-  const salida = new Date(salidaTexto + "T12:00:00");
-  const hoy = new Date();
-  hoy.setHours(0,0,0,0);
-
-  if (ingreso < hoy || salida <= ingreso) {
-    resultado.textContent = "Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";
-    return;
-  }
-
-  const noches = Math.round((salida - ingreso) / 86400000);
-  const precioNoche = tarifas[personas];
-
-  if (precioNoche === undefined) {
-    resultado.textContent = "Todavía no hay una tarifa cargada para " + personas + " personas. Consultanos por WhatsApp.";
-    return;
-  }
-
-  if (precioNoche <= 0) {
-    resultado.textContent = "La tarifa para esa cantidad de personas todavía no fue configurada. Consultanos por WhatsApp.";
-    return;
-  }
-
-  const total = precioNoche * noches;
-
-  resultado.innerHTML =
-    "<strong>" + noches + (noches === 1 ? " noche" : " noches") + "</strong><br>" +
-    "Huéspedes: <strong>" + personas + "</strong><br>" +
-    "Precio por noche: <strong>" + formatoPesos.format(precioNoche) + "</strong><br>" +
-    "Total estimado: <strong>" + formatoPesos.format(total) + "</strong>";
-
-  const mensaje =
-    "Hola! Quisiera consultar por Potrero de los Sauces. " +
-    "Ingreso: " + ingresoTexto + ". " +
-    "Salida: " + salidaTexto + ". " +
-    "Personas: " + personas + ". " +
-    "Noches: " + noches + ". " +
-    "Total estimado: " + formatoPesos.format(total) + ". " +
-    "¿Me confirman disponibilidad y condiciones?";
-
-  // Reemplazar el número cuando definamos el WhatsApp del alojamiento.
-  botonWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
-  botonWhatsApp.style.display = "inline-block";
+async function cerrarSesion(){
+ await supabaseClient.auth.signOut();
+ administrador=false;
+ document.getElementById("adminPanel").style.display="none";
+ mensaje("adminMessage","");
 }
 
-document.getElementById("calculateButton").addEventListener("click", calcularEstadia);
-document.getElementById("saveRates").addEventListener("click", guardarTarifas);
-document.getElementById("loginButton").addEventListener("click", ingresarAdministrador);
-document.getElementById("logoutButton").addEventListener("click", cerrarSesion);
+function calcularEstadia(){
+ const ingresoTexto=document.getElementById("checkin").value;
+ const salidaTexto=document.getElementById("checkout").value;
+ const personas=Number(document.getElementById("guests").value);
+ const resultado=document.getElementById("quoteResult");
+ const boton=document.getElementById("whatsappBooking");
+ boton.style.display="none";
+ if(!ingresoTexto||!salidaTexto){resultado.textContent="Seleccioná la fecha de ingreso y la fecha de salida.";return;}
+ const ingreso=new Date(ingresoTexto+"T12:00:00");
+ const salida=new Date(salidaTexto+"T12:00:00");
+ const hoy=new Date();hoy.setHours(0,0,0,0);
+ if(ingreso<hoy||salida<=ingreso){resultado.textContent="Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";return;}
+ const noches=Math.round((salida-ingreso)/86400000);
+ const precioNoche=tarifas[personas];
+ if(precioNoche===undefined||precioNoche<=0){resultado.textContent="Todavía no hay una tarifa cargada para esa cantidad de personas. Consultanos por WhatsApp.";return;}
+ const total=precioNoche*noches;
+ resultado.innerHTML="<strong>"+noches+(noches===1?" noche":" noches")+"</strong><br>Huéspedes: <strong>"+personas+"</strong><br>Precio por noche: <strong>"+formatoPesos.format(precioNoche)+"</strong><br>Total base estimado: <strong>"+formatoPesos.format(total)+"</strong>";
+ const texto="Hola! Quisiera consultar por Potrero de los Sauces. Ingreso: "+ingresoTexto+". Salida: "+salidaTexto+". Personas: "+personas+". Noches: "+noches+". Total base estimado: "+formatoPesos.format(total)+". ¿Me confirman disponibilidad y condiciones?";
+ boton.href="https://wa.me/?text="+encodeURIComponent(texto);
+ boton.style.display="inline-block";
+}
 
-document.getElementById("openAdmin").addEventListener("click", event => {
-  event.preventDefault();
-  document.getElementById("loginModal").style.display = "flex";
+document.getElementById("calculateButton").addEventListener("click",calcularEstadia);
+document.getElementById("saveRates").addEventListener("click",guardarTarifas);
+document.getElementById("addSeason").addEventListener("click",agregarTemporada);
+document.getElementById("addSpecial").addEventListener("click",agregarFechaEspecial);
+document.getElementById("addDiscount").addEventListener("click",agregarDescuento);
+document.getElementById("loginButton").addEventListener("click",ingresarAdministrador);
+document.getElementById("logoutButton").addEventListener("click",cerrarSesion);
+document.getElementById("openAdmin").addEventListener("click",e=>{
+ e.preventDefault();document.getElementById("loginModal").style.display="flex";
 });
-
-document.getElementById("closeLogin").addEventListener("click", () => {
-  document.getElementById("loginModal").style.display = "none";
+document.getElementById("closeLogin").addEventListener("click",()=>{
+ document.getElementById("loginModal").style.display="none";
 });
-
-document.getElementById("checkin").addEventListener("change", () => {
-  const ingreso = document.getElementById("checkin").value;
-  document.getElementById("checkout").min = ingreso;
+document.getElementById("checkin").addEventListener("change",()=>{
+ document.getElementById("checkout").min=document.getElementById("checkin").value;
 });
-
 cargarTarifas();
 </script>
-
 </body>
 </html>
