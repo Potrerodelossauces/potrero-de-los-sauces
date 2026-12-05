@@ -5,306 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Potrero de los Sauces</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#111815;
-color:white;
-font-family:Arial,sans-serif;
-}
-
-header{
-padding:25px 7%;
-background:#101713;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:20px;
-}
-
-.logo{
-font-size:19px;
-letter-spacing:2px;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-margin-left:20px;
-font-size:12px;
-}
-
-.hero{
-min-height:620px;
-padding:100px 9%;
-display:flex;
-align-items:center;
-background:
-linear-gradient(90deg,#101713e8,transparent),
-url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800') center/cover;
-}
-
+body{background:#111815;color:white;font-family:Arial,sans-serif}
+header{padding:25px 7%;background:#101713;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.logo{font-size:19px;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
+.hero{min-height:620px;padding:100px 9%;display:flex;align-items:center;background:linear-gradient(90deg,#101713e8,transparent),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800') center/cover}
 .hero div{max-width:650px}
-
-.small{
-color:#c6ad7b;
-letter-spacing:4px;
-font-size:12px;
-}
-
-h1{
-font-size:clamp(42px,7vw,76px);
-margin:25px 0;
-}
-
-.hero p,.description{
-font-size:18px;
-line-height:1.8;
-color:#d4dbd6;
-}
-
-.btn{
-display:inline-block;
-background:#c6ad7b;
-color:#111;
-padding:16px 27px;
-margin-top:30px;
-text-decoration:none;
-font-weight:bold;
-font-size:12px;
-border:0;
-cursor:pointer;
-}
-
+.small{color:#c6ad7b;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);margin:25px 0}
+.hero p,.description{font-size:18px;line-height:1.8;color:#d4dbd6}
+.btn,.booking-button{display:inline-block;background:#c6ad7b;color:#111;padding:16px 27px;margin-top:30px;text-decoration:none;font-weight:bold;font-size:12px;border:0;cursor:pointer}
 section{padding:85px 9%}
-
-h2{
-font-size:38px;
-font-weight:400;
-margin:20px 0;
-}
-
+h2{font-size:38px;font-weight:400;margin:20px 0}
 .dark{background:#1b2721}
-
-.cards{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:22px;
-margin-top:40px;
-}
-
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
 .card{background:#27352d}
-
-.card img{
-width:100%;
-height:220px;
-object-fit:cover;
-}
-
-.card h3{
-padding:20px;
-font-size:20px;
-}
-
-.card p{
-padding:0 20px 25px;
-color:#d0d7d1;
-line-height:1.6;
-}
-
-.center{
-text-align:center;
-background:#26372d;
-}
-
-footer{
-text-align:center;
-padding:35px;
-color:#aaa;
-font-size:13px;
-}
-
-/* CALENDARIO */
-
-.calendar-section{
-background:#111815;
-}
-
-.calendar-container{
-max-width:850px;
-margin:45px auto 0;
-background:#1b2721;
-padding:30px;
-border:1px solid #435046;
-}
-
-.calendar-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:30px;
-}
-
-.calendar-top h3{
-font-size:22px;
-font-weight:400;
-text-transform:capitalize;
-}
-
-.calendar-arrow{
-background:#27352d;
-color:white;
-border:1px solid #59675d;
-padding:12px 17px;
-cursor:pointer;
-font-size:18px;
-}
-
-.calendar-grid{
-display:grid;
-grid-template-columns:repeat(7,1fr);
-gap:7px;
-}
-
-.calendar-day-name{
-text-align:center;
-color:#c6ad7b;
-font-size:12px;
-padding:10px 0;
-}
-
-.calendar-day{
-background:#27352d;
-color:white;
-border:1px solid #35483c;
-min-height:55px;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-font-size:14px;
-}
-
-.calendar-day:hover:not(.disabled){
-border-color:#c6ad7b;
-}
-
-.calendar-day.disabled{
-background:#171e19;
-color:#666;
-cursor:not-allowed;
-text-decoration:line-through;
-}
-
-.calendar-day.selected{
-background:#c6ad7b;
-color:#111;
-font-weight:bold;
-}
-
-.calendar-day.in-range{
-background:#586b58;
-color:white;
-}
-
-.calendar-day.empty{
-background:transparent;
-border:none;
-cursor:default;
-}
-
-.calendar-legend{
-display:flex;
-justify-content:center;
-gap:25px;
-flex-wrap:wrap;
-margin:25px 0;
-color:#d4dbd6;
-font-size:12px;
-}
-
-.legend-item{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
-.legend-color{
-width:13px;
-height:13px;
-display:inline-block;
-}
-
-.available{background:#27352d}
-.reserved{background:#171e19;border:1px solid #666}
-.chosen{background:#c6ad7b}
-
-.booking-info{
-margin-top:25px;
-padding:22px;
-background:#27352d;
-text-align:center;
-}
-
-.booking-info p{
-color:#d4dbd6;
-line-height:1.8;
-}
-
-.booking-info strong{
-color:#c6ad7b;
-}
-
-.booking-button{
-display:inline-block;
-margin-top:20px;
-background:#c6ad7b;
-color:#111;
-padding:15px 25px;
-text-decoration:none;
-font-size:12px;
-font-weight:bold;
-border:0;
-cursor:pointer;
-}
-
-.calendar-note{
-text-align:center;
-color:#aeb8b0;
-font-size:12px;
-margin-top:20px;
-line-height:1.7;
-}
-
+.card img{width:100%;height:220px;object-fit:cover}
+.card h3{padding:20px;font-size:20px}
+.card p{padding:0 20px 25px;color:#d0d7d1;line-height:1.6}
+.center{text-align:center;background:#26372d}
+footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
+.booking-box{max-width:850px;margin:40px auto 0;background:#1b2721;padding:30px;border:1px solid #435046}
+.booking-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.field label{display:block;color:#c6ad7b;font-size:12px;margin-bottom:10px;letter-spacing:1px}
+.field input,.field select,.admin-input{width:100%;padding:14px;background:#27352d;border:1px solid #59675d;color:white;font-size:15px}
+.booking-result{margin-top:25px;padding:22px;background:#27352d;line-height:1.8}
+.booking-result strong{color:#c6ad7b}
+.note{color:#aeb8b0;font-size:12px;margin-top:18px;line-height:1.7}
+.admin-access{display:inline-block;margin-top:15px;color:#8d9a90;font-size:11px;text-decoration:none}
+.admin-panel{display:none;background:#17221b;padding:30px;margin-top:25px;border:1px solid #59675d}
+.admin-panel h3{font-weight:400;margin-bottom:15px}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.rate-row{background:#27352d;padding:12px}
+.rate-row label{display:block;font-size:12px;color:#c6ad7b;margin-bottom:8px}
+.rate-row input{width:100%;padding:10px;background:#111815;color:white;border:1px solid #59675d}
+.admin-message{font-size:13px;line-height:1.6;margin-top:15px;color:#d4dbd6}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-content{width:100%;max-width:420px;background:#1b2721;padding:30px;border:1px solid #59675d}
+.modal-content h3{font-weight:400;margin-bottom:20px}
+.modal-content input{width:100%;padding:14px;margin:8px 0;background:#27352d;border:1px solid #59675d;color:white}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions button{padding:13px 18px;border:0;cursor:pointer;background:#c6ad7b;color:#111;font-weight:bold}
+.close-button{background:#435046!important;color:white!important}
 @media(max-width:700px){
-
 .cards{grid-template-columns:1fr}
-
 header{display:block}
-
 nav{margin-top:20px}
-
-nav a{
-  margin-right:12px;
-  margin-left:0;
-}
-
+nav a{margin-right:12px;margin-left:0}
 .hero{min-height:550px}
-
 section{padding:65px 7%}
-
-.calendar-container{padding:15px}
-
-.calendar-day{min-height:43px}
-
-.calendar-grid{gap:4px}
-
-.calendar-top h3{font-size:18px}
-
-.calendar-arrow{padding:10px 13px}
-
+.booking-box{padding:18px}
+.booking-fields,.admin-grid{grid-template-columns:1fr}
 h2{font-size:30px}
 }
 </style>
@@ -314,496 +69,375 @@ h2{font-size:30px}
 
 <header>
 <div class="logo">POTRERO DE LOS SAUCES</div>
-
 <nav>
-  <a href="#casa">LA CASA</a>
-  <a href="#experiencias">EXPERIENCIAS</a>
-  <a href="#calendario">DISPONIBILIDAD</a>
-  <a href="#terrenos">TERRENOS</a>
+<a href="#casa">LA CASA</a>
+<a href="#experiencias">EXPERIENCIAS</a>
+<a href="#reservas">RESERVAS</a>
+<a href="#terrenos">TERRENOS</a>
 </nav>
 </header>
 
-<!-- PORTADA -->
-
 <div class="hero">
 <div>
-  <div class="small">POTRERO DE GARAY · CÓRDOBA</div>
-
-  <h1>La naturaleza<br>en otro nivel.</h1>
-
-  <p>
-   Un lugar donde el río se encuentra con el lago.
-   Naturaleza, confort y experiencias para disfrutar
-   de una manera diferente.
-  </p>
-
-  <a class="btn" href="#casa">DESCUBRÍ EL LUGAR</a>
+<div class="small">POTRERO DE GARAY · CÓRDOBA</div>
+<h1>La naturaleza<br>en otro nivel.</h1>
+<p>Un lugar donde el río se encuentra con el lago. Naturaleza, confort y experiencias para disfrutar de una manera diferente.</p>
+<a class="btn" href="#casa">DESCUBRÍ EL LUGAR</a>
 </div>
 </div>
-
-<!-- ALOJAMIENTO -->
 
 <section id="casa">
-
 <div class="small">ALOJAMIENTO</div>
-
 <h2>Tu lugar para desconectar.</h2>
-
-<p class="description">
-  Una casa pensada para compartir, descansar y disfrutar.
-  Piscina, amplios espacios, vistas al paisaje y capacidad
-  para hasta 12 personas.
-</p>
+<p class="description">Una casa pensada para compartir, descansar y disfrutar. Piscina, amplios espacios, vistas al paisaje y capacidad para hasta 12 personas.</p>
 
 <div class="cards">
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800">
-   <h3>Diseño y confort</h3>
-   <p>
-    Ambientes amplios y equipamiento para disfrutar
-    cada momento.
-   </p>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=800">
-   <h3>Piscina y relax</h3>
-   <p>
-    Un espacio para disfrutar del sol y contemplar
-    el paisaje.
-   </p>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800">
-   <h3>Entorno natural</h3>
-   <p>
-    El río, el lago y las sierras como protagonistas.
-   </p>
-  </div>
-
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Diseño y confort">
+<h3>Diseño y confort</h3>
+<p>Ambientes amplios y equipamiento para disfrutar cada momento.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=800" alt="Piscina">
+<h3>Piscina y relax</h3>
+<p>Un espacio para disfrutar del sol y contemplar el paisaje.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Entorno natural">
+<h3>Entorno natural</h3>
+<p>El río, el lago y las sierras como protagonistas.</p>
+</div>
 </div>
 </section>
 
-<!-- CALENDARIO DE DISPONIBILIDAD -->
-
-<section class="calendar-section" id="calendario">
-
+<section class="calendar-section" id="reservas">
 <div class="small">PLANIFICÁ TU ESTADÍA</div>
+<h2>Tu próxima estadía comienza acá.</h2>
+<p class="description">Elegí tus fechas y la cantidad de personas para consultar el valor de tu estadía.</p>
 
-<h2>Consultá disponibilidad.</h2>
+<div class="booking-box">
+<div class="booking-fields">
+<div class="field">
+<label for="checkin">FECHA DE INGRESO</label>
+<input type="date" id="checkin">
+</div>
+<div class="field">
+<label for="checkout">FECHA DE SALIDA</label>
+<input type="date" id="checkout">
+</div>
+<div class="field">
+<label for="guests">CANTIDAD DE PERSONAS</label>
+<select id="guests">
+<option value="1">1 persona</option>
+<option value="2">2 personas</option>
+<option value="3">3 personas</option>
+<option value="4">4 personas</option>
+<option value="5">5 personas</option>
+<option value="6">6 personas</option>
+<option value="7">7 personas</option>
+<option value="8">8 personas</option>
+<option value="9">9 personas</option>
+<option value="10">10 personas</option>
+<option value="11">11 personas</option>
+<option value="12">12 personas</option>
+</select>
+</div>
+</div>
 
-<p class="description">
-  Elegí tus fechas y empezá a planificar tu próxima
-  experiencia en Potrero de los Sauces.
-</p>
+<div class="booking-result" id="quoteResult">
+Seleccioná las fechas y la cantidad de personas para consultar el precio.
+</div>
 
-<div class="calendar-container">
+<button class="booking-button" id="calculateButton">CALCULAR MI ESTADÍA</button>
+<a class="booking-button" id="whatsappBooking" href="#" style="display:none">CONSULTAR POR WHATSAPP</a>
+<p class="note">El cálculo es orientativo y no confirma una reserva. La estadía queda sujeta a confirmación.</p>
+</div>
 
-  <div class="calendar-top">
+<div style="text-align:center">
+<a class="admin-access" href="#" id="openAdmin">ACCESO ADMINISTRADOR</a>
+</div>
 
-   <button class="calendar-arrow" id="prevMonth">
-    &#10094;
-   </button>
-
-   <h3 id="monthTitle"></h3>
-
-   <button class="calendar-arrow" id="nextMonth">
-    &#10095;
-   </button>
-
-  </div>
-
-  <div class="calendar-grid" id="calendarGrid">
-
-   <div class="calendar-day-name">LUN</div>
-   <div class="calendar-day-name">MAR</div>
-   <div class="calendar-day-name">MIÉ</div>
-   <div class="calendar-day-name">JUE</div>
-   <div class="calendar-day-name">VIE</div>
-   <div class="calendar-day-name">SÁB</div>
-   <div class="calendar-day-name">DOM</div>
-
-  </div>
-
-  <div class="calendar-legend">
-
-   <div class="legend-item">
-    <span class="legend-color available"></span>
-    Disponible
-   </div>
-
-   <div class="legend-item">
-    <span class="legend-color reserved"></span>
-    No disponible
-   </div>
-
-   <div class="legend-item">
-    <span class="legend-color chosen"></span>
-    Seleccionado
-   </div>
-
-  </div>
-
-  <div class="booking-info">
-
-   <p id="selectionText">
-    Seleccioná primero la fecha de ingreso
-    y luego la fecha de salida.
-   </p>
-
-   <a href="#" id="whatsappBooking" class="booking-button">
-    CONSULTAR ESTAS FECHAS
-   </a>
-
-  </div>
-
-  <p class="calendar-note">
-   La selección de fechas no confirma una reserva.
-   La estadía queda sujeta a confirmación.
-  </p>
-
+<div class="admin-panel" id="adminPanel">
+<h3>Administración de tarifas</h3>
+<p class="note">Cargá el precio por noche según la cantidad de huéspedes. Los importes se expresan en pesos argentinos.</p>
+<div class="admin-grid" id="ratesGrid"></div>
+<button class="booking-button" id="saveRates">GUARDAR TARIFAS</button>
+<button class="booking-button" id="logoutButton" style="background:#435046;color:white">CERRAR SESIÓN</button>
+<div class="admin-message" id="adminMessage"></div>
 </div>
 </section>
-
-<!-- EXPERIENCIAS -->
 
 <section class="dark" id="experiencias">
-
 <div class="small">VIVÍ EL LUGAR</div>
-
 <h2>Experiencias que quedan.</h2>
-
-<p class="description">
-  Kayak, navegación, atardeceres y encuentros.
-  Muy pronto vas a poder compartir también tus propias
-  experiencias en Potrero de los Sauces.
-</p>
-
+<p class="description">Kayak, navegación, atardeceres y encuentros. Muy pronto vas a poder compartir también tus propias experiencias en Potrero de los Sauces.</p>
 </section>
-
-<!-- EN VIVO -->
 
 <section class="center">
-
 <div class="small">POTRERO EN VIVO</div>
-
 <h2>Conectate con la naturaleza.</h2>
-
-<p class="description">
-  Próximamente, transmisiones en vivo desde nuestro
-  rincón de Córdoba.
-</p>
-
+<p class="description">Próximamente, transmisiones en vivo desde nuestro rincón de Córdoba.</p>
 </section>
-
-<!-- TERRENOS -->
 
 <section class="dark" id="terrenos">
-
 <div class="small">PROYECTO POTRERO DE LOS SAUCES</div>
-
 <h2>Un lugar para vivir. Un lugar para invertir.</h2>
-
-<p class="description">
-  Conocé nuestro entorno y descubrí las oportunidades
-  de formar parte de este proyecto.
-</p>
-
+<p class="description">Conocé nuestro entorno y descubrí las oportunidades de formar parte de este proyecto.</p>
 </section>
 
-<!-- CONTACTO -->
-
 <section class="center">
-
 <div class="small">TU PRÓXIMA EXPERIENCIA</div>
-
 <h2>El lugar te está esperando.</h2>
-
 <p>Consultá disponibilidad y reservas.</p>
-
-<a class="btn"
-href="https://wa.me/"
-target="_blank">
-CONSULTAR POR WHATSAPP
-</a>
-
+<a class="btn" href="https://wa.me/" target="_blank">CONSULTAR POR WHATSAPP</a>
 </section>
 
 <footer>
-
 <strong>POTRERO DE LOS SAUCES</strong><br>
-
 Potrero de Garay · Córdoba · Argentina
-
 </footer>
 
-<!-- FUNCIONAMIENTO DEL CALENDARIO -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h3>Acceso privado</h3>
+<p class="note">Ingresá con el correo y la contraseña de administrador.</p>
+<input type="email" id="adminEmail" placeholder="Correo electrónico">
+<input type="password" id="adminPassword" placeholder="Contraseña">
+<div class="modal-actions">
+<button id="loginButton">INGRESAR</button>
+<button class="close-button" id="closeLogin">CANCELAR</button>
+</div>
+<div class="admin-message" id="loginMessage"></div>
+</div>
+</div>
 
 <script>
+// CONEXIÓN CON SUPABASE
+const SUPABASE_URL = "https://qefkrktlxzergifxpsrl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9LVlF0qeA-i95RP0vCmeeg_PrCjqF0h";
 
-// FECHAS NO DISPONIBLES
-// Formato: AAAA-MM-DD
-// Agregar aquí las fechas que ya estén reservadas.
-
-const fechasReservadas = [
-// "2026-12-24",
-// "2026-12-25",
-// "2027-01-01"
-];
-
-let fechaActual = new Date();
-fechaActual.setDate(1);
-
-let fechaIngreso = null;
-let fechaSalida = null;
-
-const nombresMeses = [
-"enero","febrero","marzo","abril",
-"mayo","junio","julio","agosto",
-"septiembre","octubre","noviembre","diciembre"
-];
-
-function formatoFecha(fecha){
-
-const anio = fecha.getFullYear();
-const mes = String(fecha.getMonth()+1).padStart(2,"0");
-const dia = String(fecha.getDate()).padStart(2,"0");
-
-return `${anio}-${mes}-${dia}`;
-}
-
-function fechaDesdeTexto(texto){
-
-const partes = texto.split("-");
-return new Date(
-  Number(partes[0]),
-  Number(partes[1])-1,
-  Number(partes[2])
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
-}
 
-function esReservada(fecha){
+let tarifas = {};
+let administrador = false;
 
-return fechasReservadas.includes(formatoFecha(fecha));
-}
-
-function renderCalendario(){
-
-const anio = fechaActual.getFullYear();
-const mes = fechaActual.getMonth();
-
-document.getElementById("monthTitle").textContent =
-nombresMeses[mes] + " " + anio;
-
-const grid = document.getElementById("calendarGrid");
-
-grid.innerHTML = "";
-
-const diasSemana = ["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"];
-
-diasSemana.forEach(dia=>{
-  const elemento = document.createElement("div");
-  elemento.className = "calendar-day-name";
-  elemento.textContent = dia;
-  grid.appendChild(elemento);
+const formatoPesos = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "ARS",
+  maximumFractionDigits: 0
 });
 
-const primerDia = new Date(anio,mes,1);
-let inicio = primerDia.getDay();
-inicio = (inicio+6)%7;
-
-const cantidadDias = new Date(anio,mes+1,0).getDate();
-
-const hoy = new Date();
-hoy.setHours(0,0,0,0);
-
-for(let i=0;i<inicio;i++){
-
-  const espacio = document.createElement("div");
-  espacio.className = "calendar-day empty";
-  grid.appendChild(espacio);
-
+function mostrarMensaje(id, mensaje) {
+  document.getElementById(id).textContent = mensaje;
 }
 
-for(let dia=1;dia<=cantidadDias;dia++){
+async function cargarTarifas() {
+  const resultado = await supabaseClient
+    .from("nightly_rates")
+    .select("guest_count, price, currency")
+    .order("guest_count");
 
-  const fecha = new Date(anio,mes,dia);
-  const textoFecha = formatoFecha(fecha);
-
-  const celda = document.createElement("button");
-  celda.type = "button";
-  celda.className = "calendar-day";
-  celda.textContent = dia;
-
-  const reservada = esReservada(fecha);
-  const pasada = fecha < hoy;
-
-  if(reservada || pasada){
-
-   celda.classList.add("disabled");
-   celda.disabled = true;
-
-  }else{
-
-   if(
-    fechaIngreso &&
-    textoFecha === formatoFecha(fechaIngreso)
-   ){
-    celda.classList.add("selected");
-   }
-
-   if(
-    fechaSalida &&
-    textoFecha === formatoFecha(fechaSalida)
-   ){
-    celda.classList.add("selected");
-   }
-
-   if(fechaIngreso && fechaSalida){
-
-    if(fecha > fechaIngreso && fecha < fechaSalida){
-     celda.classList.add("in-range");
-    }
-
-   }
-
-   celda.addEventListener("click",()=>{
-    seleccionarFecha(fecha);
-   });
-
+  if (resultado.error) {
+    console.error(resultado.error);
+    return;
   }
 
-  grid.appendChild(celda);
+  tarifas = {};
+  resultado.data.forEach(item => {
+    tarifas[item.guest_count] = Number(item.price);
+  });
 
+  dibujarTarifas();
 }
 
-actualizarConsulta();
+function dibujarTarifas() {
+  const grid = document.getElementById("ratesGrid");
+  grid.innerHTML = "";
+
+  for (let personas = 1; personas <= 12; personas++) {
+    const fila = document.createElement("div");
+    fila.className = "rate-row";
+
+    const etiqueta = document.createElement("label");
+    etiqueta.textContent = personas + (personas === 1 ? " persona · por noche" : " personas · por noche");
+
+    const campo = document.createElement("input");
+    campo.type = "number";
+    campo.min = "0";
+    campo.step = "1";
+    campo.id = "rate" + personas;
+    campo.placeholder = "Precio en pesos";
+    campo.value = tarifas[personas] ?? "";
+
+    fila.appendChild(etiqueta);
+    fila.appendChild(campo);
+    grid.appendChild(fila);
+  }
 }
 
-function seleccionarFecha(fecha){
+async function guardarTarifas() {
+  if (!administrador) return;
 
-if(!fechaIngreso || fechaSalida){
+  mostrarMensaje("adminMessage", "Guardando tarifas...");
 
-  fechaIngreso = fecha;
-  fechaSalida = null;
+  const registros = [];
 
-}else{
+  for (let personas = 1; personas <= 12; personas++) {
+    const valor = document.getElementById("rate" + personas).value;
 
-  if(fecha <= fechaIngreso){
-
-   fechaIngreso = fecha;
-   fechaSalida = null;
-
-  }else{
-
-   let hayBloqueo = false;
-
-   let revisar = new Date(fechaIngreso);
-   revisar.setDate(revisar.getDate()+1);
-
-   while(revisar < fecha){
-
-    if(esReservada(revisar)){
-     hayBloqueo = true;
-     break;
+    if (valor === "" || !Number.isFinite(Number(valor)) || Number(valor) < 0) {
+      mostrarMensaje("adminMessage", "Completá un precio válido para cada cantidad de personas.");
+      return;
     }
 
-    revisar.setDate(revisar.getDate()+1);
-
-   }
-
-   if(hayBloqueo){
-
-    alert("Hay fechas no disponibles entre esas fechas. Elegí otro período.");
-    fechaIngreso = fecha;
-    fechaSalida = null;
-
-   }else{
-
-    fechaSalida = fecha;
-
-   }
-
+    registros.push({
+      guest_count: personas,
+      price: Number(valor),
+      currency: "ARS"
+    });
   }
 
+  const resultado = await supabaseClient
+    .from("nightly_rates")
+    .upsert(registros, { onConflict: "guest_count" });
+
+  if (resultado.error) {
+    console.error(resultado.error);
+    mostrarMensaje("adminMessage", "No se pudieron guardar las tarifas: " + resultado.error.message);
+    return;
+  }
+
+  await cargarTarifas();
+  mostrarMensaje("adminMessage", "Las 12 tarifas se guardaron correctamente.");
+  calcularEstadia();
 }
 
-renderCalendario();
+async function ingresarAdministrador() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  if (!email || !password) {
+    mostrarMensaje("loginMessage", "Ingresá tu correo y contraseña.");
+    return;
+  }
+
+  mostrarMensaje("loginMessage", "Verificando acceso...");
+
+  const acceso = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (acceso.error) {
+    mostrarMensaje("loginMessage", "No se pudo iniciar sesión. Revisá el correo y la contraseña.");
+    return;
+  }
+
+  const permiso = await supabaseClient.rpc("is_admin");
+
+  if (permiso.error || permiso.data !== true) {
+    await supabaseClient.auth.signOut();
+    mostrarMensaje("loginMessage", "Este usuario no tiene permisos de administrador.");
+    return;
+  }
+
+  administrador = true;
+  document.getElementById("loginModal").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  await cargarTarifas();
+  mostrarMensaje("adminMessage", "Sesión iniciada. Ya podés administrar las tarifas.");
 }
 
-function actualizarConsulta(){
+async function cerrarSesion() {
+  await supabaseClient.auth.signOut();
+  administrador = false;
+  document.getElementById("adminPanel").style.display = "none";
+  mostrarMensaje("adminMessage", "");
+}
 
-const texto = document.getElementById("selectionText");
-const boton = document.getElementById("whatsappBooking");
+function calcularEstadia() {
+  const ingresoTexto = document.getElementById("checkin").value;
+  const salidaTexto = document.getElementById("checkout").value;
+  const personas = Number(document.getElementById("guests").value);
+  const resultado = document.getElementById("quoteResult");
+  const botonWhatsApp = document.getElementById("whatsappBooking");
 
-if(fechaIngreso && fechaSalida){
+  botonWhatsApp.style.display = "none";
 
-  const ingreso = formatoFecha(fechaIngreso);
-  const salida = formatoFecha(fechaSalida);
+  if (!ingresoTexto || !salidaTexto) {
+    resultado.textContent = "Seleccioná la fecha de ingreso y la fecha de salida.";
+    return;
+  }
 
-  texto.innerHTML =
-   "<strong>Ingreso:</strong> "+ingreso+
-   "<br><strong>Salida:</strong> "+salida;
+  const ingreso = new Date(ingresoTexto + "T12:00:00");
+  const salida = new Date(salidaTexto + "T12:00:00");
+  const hoy = new Date();
+  hoy.setHours(0,0,0,0);
+
+  if (ingreso < hoy || salida <= ingreso) {
+    resultado.textContent = "Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";
+    return;
+  }
+
+  const noches = Math.round((salida - ingreso) / 86400000);
+  const precioNoche = tarifas[personas];
+
+  if (precioNoche === undefined) {
+    resultado.textContent = "Todavía no hay una tarifa cargada para " + personas + " personas. Consultanos por WhatsApp.";
+    return;
+  }
+
+  if (precioNoche <= 0) {
+    resultado.textContent = "La tarifa para esa cantidad de personas todavía no fue configurada. Consultanos por WhatsApp.";
+    return;
+  }
+
+  const total = precioNoche * noches;
+
+  resultado.innerHTML =
+    "<strong>" + noches + (noches === 1 ? " noche" : " noches") + "</strong><br>" +
+    "Huéspedes: <strong>" + personas + "</strong><br>" +
+    "Precio por noche: <strong>" + formatoPesos.format(precioNoche) + "</strong><br>" +
+    "Total estimado: <strong>" + formatoPesos.format(total) + "</strong>";
 
   const mensaje =
-   "Hola! Quisiera consultar disponibilidad en Potrero de los Sauces. "+
-   "Ingreso: "+ingreso+". "+
-   "Salida: "+salida+". "+
-   "Somos interesados en realizar una reserva.";
+    "Hola! Quisiera consultar por Potrero de los Sauces. " +
+    "Ingreso: " + ingresoTexto + ". " +
+    "Salida: " + salidaTexto + ". " +
+    "Personas: " + personas + ". " +
+    "Noches: " + noches + ". " +
+    "Total estimado: " + formatoPesos.format(total) + ". " +
+    "¿Me confirman disponibilidad y condiciones?";
 
-  boton.href =
-   "https://wa.me/?text="+encodeURIComponent(mensaje);
-
-}else if(fechaIngreso){
-
-  texto.innerHTML =
-   "Ingreso seleccionado: <strong>"+
-   formatoFecha(fechaIngreso)+
-   "</strong><br>Ahora seleccioná la fecha de salida.";
-
-  boton.href = "#calendario";
-
-}else{
-
-  texto.textContent =
-   "Seleccioná primero la fecha de ingreso y luego la fecha de salida.";
-
-  boton.href = "#calendario";
-
+  // Reemplazar el número cuando definamos el WhatsApp del alojamiento.
+  botonWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
+  botonWhatsApp.style.display = "inline-block";
 }
 
-}
+document.getElementById("calculateButton").addEventListener("click", calcularEstadia);
+document.getElementById("saveRates").addEventListener("click", guardarTarifas);
+document.getElementById("loginButton").addEventListener("click", ingresarAdministrador);
+document.getElementById("logoutButton").addEventListener("click", cerrarSesion);
 
-document.getElementById("prevMonth").addEventListener("click",()=>{
-
-fechaActual.setMonth(fechaActual.getMonth()-1);
-renderCalendario();
-
+document.getElementById("openAdmin").addEventListener("click", event => {
+  event.preventDefault();
+  document.getElementById("loginModal").style.display = "flex";
 });
 
-document.getElementById("nextMonth").addEventListener("click",()=>{
-
-fechaActual.setMonth(fechaActual.getMonth()+1);
-renderCalendario();
-
+document.getElementById("closeLogin").addEventListener("click", () => {
+  document.getElementById("loginModal").style.display = "none";
 });
 
-document.getElementById("whatsappBooking").addEventListener("click",function(e){
-
-if(!fechaIngreso || !fechaSalida){
-
-  e.preventDefault();
-  alert("Primero seleccioná las fechas de ingreso y salida.");
-
-}
-
+document.getElementById("checkin").addEventListener("change", () => {
+  const ingreso = document.getElementById("checkin").value;
+  document.getElementById("checkout").min = ingreso;
 });
 
-renderCalendario();
-
+cargarTarifas();
 </script>
 
 </body>
-</html> 
+</html>
