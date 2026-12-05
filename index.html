@@ -48,6 +48,7 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .admin-list{margin-top:15px}
 .admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#27352d;padding:13px;margin:8px 0;font-size:13px;flex-wrap:wrap}
 .admin-item button{background:#69443e;color:white;border:0;padding:9px 12px;cursor:pointer}
+.admin-item .edit-button{background:#8b7952}
 .admin-message{font-size:13px;line-height:1.6;margin-top:15px;color:#d4dbd6}
 .admin-section{border-top:1px solid #435046;margin-top:30px;padding-top:20px}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
@@ -58,6 +59,7 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .modal-actions button{padding:13px 18px;border:0;cursor:pointer;background:#c6ad7b;color:#111;font-weight:bold}
 .close-button{background:#435046!important;color:white!important}
 .admin-button{padding:12px 17px;background:#c6ad7b;color:#111;border:0;font-weight:bold;cursor:pointer;margin-top:10px}
+.cancel-edit-button{padding:12px 17px;background:#435046;color:white;border:0;font-weight:bold;cursor:pointer;margin-top:10px;margin-left:8px}
 @media(max-width:700px){
 .cards{grid-template-columns:1fr}
 header{display:block}
@@ -213,6 +215,38 @@ h2{font-size:30px}
 <div class="admin-list" id="discountsList"></div>
 </div>
 
+<!-- SECCIÓN 5: FECHAS NO DISPONIBLES -->
+<div class="admin-section">
+<h4>5. FECHAS NO DISPONIBLES</h4>
+<p class="note">Bloqueá períodos por reservas confirmadas, uso personal, mantenimiento u otros motivos. Esta información solo se muestra dentro del panel privado.</p>
+
+<div class="admin-form">
+<div class="field">
+<label>FECHA DE INICIO</label>
+<input class="admin-input" id="blockStart" type="date">
+</div>
+<div class="field">
+<label>FECHA DE FINALIZACIÓN</label>
+<input class="admin-input" id="blockEnd" type="date">
+</div>
+<div class="field">
+<label>MOTIVO DEL BLOQUEO</label>
+<select class="admin-input" id="blockReason">
+<option value="Reserva confirmada">Reserva confirmada</option>
+<option value="Uso personal">Uso personal</option>
+<option value="Mantenimiento">Mantenimiento</option>
+<option value="Otro">Otro</option>
+</select>
+</div>
+</div>
+
+<button class="admin-button" id="saveBlock">GUARDAR BLOQUEO</button>
+<button class="cancel-edit-button" id="cancelBlockEdit" style="display:none">CANCELAR EDICIÓN</button>
+
+<div class="admin-message" id="blockMessage"></div>
+<div class="admin-list" id="blockedDatesList"></div>
+</div>
+
 <div class="admin-section">
 <button class="admin-button" id="logoutButton" style="background:#435046;color:white">CERRAR SESIÓN</button>
 <div class="admin-message" id="adminMessage"></div>
@@ -271,9 +305,13 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let tarifas = {};
 let administrador = false;
+let bloqueoEditandoId = null;
+
 const formatoPesos = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
 
-function mensaje(id,texto){document.getElementById(id).textContent=texto;}
+function mensaje(id,texto){
+ document.getElementById(id).textContent=texto;
+}
 
 async function cargarTarifas(){
  const {data,error}=await supabaseClient.from("nightly_rates").select("guest_count,price").order("guest_count");
@@ -416,6 +454,125 @@ async function agregarDescuento(){
  await cargarDescuentos();mensaje("adminMessage","Descuento guardado correctamente.");
 }
 
+/* FUNCIONES DE FECHAS NO DISPONIBLES */
+
+async function cargarBloqueos(){
+ const {data,error}=await supabaseClient
+  .from("blocked_dates")
+  .select("id,start_date,end_date,reason")
+  .order("start_date");
+
+ if(error){
+  mensaje("blockMessage","No se pudieron cargar los bloqueos: "+error.message);
+  console.error(error);
+  return;
+ }
+
+ const lista=document.getElementById("blockedDatesList");
+ lista.innerHTML="";
+
+ if(!data.length){
+  lista.textContent="Todavía no hay fechas bloqueadas.";
+  return;
+ }
+
+ data.forEach(b=>{
+  const item=document.createElement("div");
+  item.className="admin-item";
+
+  const texto=document.createElement("span");
+  texto.textContent=b.start_date+" al "+b.end_date+" · "+(b.reason||"Sin motivo");
+
+  const acciones=document.createElement("div");
+  acciones.style.display="flex";
+  acciones.style.gap="8px";
+
+  const editar=document.createElement("button");
+  editar.className="edit-button";
+  editar.textContent="MODIFICAR";
+  editar.addEventListener("click",()=>editarBloqueo(b));
+
+  const borrar=document.createElement("button");
+  borrar.textContent="ELIMINAR";
+  borrar.addEventListener("click",()=>eliminarRegistro("blocked_dates",b.id,cargarBloqueos));
+
+  acciones.append(editar,borrar);
+  item.append(texto,acciones);
+  lista.appendChild(item);
+ });
+}
+
+async function guardarBloqueo(){
+ if(!administrador){
+  mensaje("blockMessage","Necesitás iniciar sesión como administrador.");
+  return;
+ }
+
+ const start_date=document.getElementById("blockStart").value;
+ const end_date=document.getElementById("blockEnd").value;
+ const reason=document.getElementById("blockReason").value;
+
+ if(!start_date||!end_date){
+  mensaje("blockMessage","Completá las dos fechas.");
+  return;
+ }
+
+ if(end_date<start_date){
+  mensaje("blockMessage","La fecha de finalización no puede ser anterior a la fecha de inicio.");
+  return;
+ }
+
+ let consulta;
+
+ if(bloqueoEditandoId!==null){
+  consulta=await supabaseClient
+   .from("blocked_dates")
+   .update({start_date,end_date,reason})
+   .eq("id",bloqueoEditandoId);
+ }else{
+  consulta=await supabaseClient
+   .from("blocked_dates")
+   .insert({start_date,end_date,reason});
+ }
+
+ if(consulta.error){
+  mensaje("blockMessage","No se pudo guardar el bloqueo: "+consulta.error.message);
+  return;
+ }
+
+ cancelarEdicionBloqueo();
+ await cargarBloqueos();
+
+ mensaje("blockMessage",bloqueoEditandoId===null
+  ?"Bloqueo guardado correctamente."
+  :"Bloqueo actualizado correctamente.");
+}
+
+function editarBloqueo(b){
+ bloqueoEditandoId=b.id;
+
+ document.getElementById("blockStart").value=b.start_date;
+ document.getElementById("blockEnd").value=b.end_date;
+ document.getElementById("blockReason").value=b.reason||"Otro";
+
+ document.getElementById("saveBlock").textContent="ACTUALIZAR BLOQUEO";
+ document.getElementById("cancelBlockEdit").style.display="inline-block";
+
+ mensaje("blockMessage","Estás modificando el bloqueo seleccionado.");
+ document.getElementById("blockStart").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function cancelarEdicionBloqueo(){
+ bloqueoEditandoId=null;
+
+ document.getElementById("blockStart").value="";
+ document.getElementById("blockEnd").value="";
+ document.getElementById("blockReason").value="Reserva confirmada";
+
+ document.getElementById("saveBlock").textContent="GUARDAR BLOQUEO";
+ document.getElementById("cancelBlockEdit").style.display="none";
+}
+
 async function eliminarRegistro(tabla,id,recargar){
  if(!confirm("¿Querés eliminar este registro?"))return;
  const {error}=await supabaseClient.from(tabla).delete().eq("id",id);
@@ -438,15 +595,25 @@ async function ingresarAdministrador(){
  administrador=true;
  document.getElementById("loginModal").style.display="none";
  document.getElementById("adminPanel").style.display="block";
- await Promise.all([cargarTarifas(),cargarTemporadas(),cargarFechasEspeciales(),cargarDescuentos()]);
+
+ await Promise.all([
+  cargarTarifas(),
+  cargarTemporadas(),
+  cargarFechasEspeciales(),
+  cargarDescuentos(),
+  cargarBloqueos()
+ ]);
+
  mensaje("adminMessage","Sesión iniciada. Panel privado habilitado.");
 }
 
 async function cerrarSesion(){
  await supabaseClient.auth.signOut();
  administrador=false;
+ cancelarEdicionBloqueo();
  document.getElementById("adminPanel").style.display="none";
  mensaje("adminMessage","");
+ mensaje("blockMessage","");
 }
 
 function calcularEstadia(){
@@ -456,17 +623,35 @@ function calcularEstadia(){
  const resultado=document.getElementById("quoteResult");
  const boton=document.getElementById("whatsappBooking");
  boton.style.display="none";
- if(!ingresoTexto||!salidaTexto){resultado.textContent="Seleccioná la fecha de ingreso y la fecha de salida.";return;}
+
+ if(!ingresoTexto||!salidaTexto){
+  resultado.textContent="Seleccioná la fecha de ingreso y la fecha de salida.";
+  return;
+ }
+
  const ingreso=new Date(ingresoTexto+"T12:00:00");
  const salida=new Date(salidaTexto+"T12:00:00");
  const hoy=new Date();hoy.setHours(0,0,0,0);
- if(ingreso<hoy||salida<=ingreso){resultado.textContent="Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";return;}
+
+ if(ingreso<hoy||salida<=ingreso){
+  resultado.textContent="Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";
+  return;
+ }
+
  const noches=Math.round((salida-ingreso)/86400000);
  const precioNoche=tarifas[personas];
- if(precioNoche===undefined||precioNoche<=0){resultado.textContent="Todavía no hay una tarifa cargada para esa cantidad de personas. Consultanos por WhatsApp.";return;}
+
+ if(precioNoche===undefined||precioNoche<=0){
+  resultado.textContent="Todavía no hay una tarifa cargada para esa cantidad de personas. Consultanos por WhatsApp.";
+  return;
+ }
+
  const total=precioNoche*noches;
+
  resultado.innerHTML="<strong>"+noches+(noches===1?" noche":" noches")+"</strong><br>Huéspedes: <strong>"+personas+"</strong><br>Precio por noche: <strong>"+formatoPesos.format(precioNoche)+"</strong><br>Total base estimado: <strong>"+formatoPesos.format(total)+"</strong>";
+
  const texto="Hola! Quisiera consultar por Potrero de los Sauces. Ingreso: "+ingresoTexto+". Salida: "+salidaTexto+". Personas: "+personas+". Noches: "+noches+". Total base estimado: "+formatoPesos.format(total)+". ¿Me confirman disponibilidad y condiciones?";
+
  boton.href="https://wa.me/?text="+encodeURIComponent(texto);
  boton.style.display="inline-block";
 }
@@ -476,17 +661,27 @@ document.getElementById("saveRates").addEventListener("click",guardarTarifas);
 document.getElementById("addSeason").addEventListener("click",agregarTemporada);
 document.getElementById("addSpecial").addEventListener("click",agregarFechaEspecial);
 document.getElementById("addDiscount").addEventListener("click",agregarDescuento);
+document.getElementById("saveBlock").addEventListener("click",guardarBloqueo);
+document.getElementById("cancelBlockEdit").addEventListener("click",()=>{
+ cancelarEdicionBloqueo();
+ mensaje("blockMessage","Edición cancelada.");
+});
 document.getElementById("loginButton").addEventListener("click",ingresarAdministrador);
 document.getElementById("logoutButton").addEventListener("click",cerrarSesion);
+
 document.getElementById("openAdmin").addEventListener("click",e=>{
- e.preventDefault();document.getElementById("loginModal").style.display="flex";
+ e.preventDefault();
+ document.getElementById("loginModal").style.display="flex";
 });
+
 document.getElementById("closeLogin").addEventListener("click",()=>{
  document.getElementById("loginModal").style.display="none";
 });
+
 document.getElementById("checkin").addEventListener("change",()=>{
  document.getElementById("checkout").min=document.getElementById("checkin").value;
 });
+
 cargarTarifas();
 </script>
 </body>
