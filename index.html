@@ -12,7 +12,7 @@ body{background:#111815;color:white;font-family:Arial,sans-serif}
 header{padding:25px 7%;background:#101713;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .logo{font-size:19px;letter-spacing:2px}
 nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
-.hero{min-height:620px;padding:100px 9%;display:flex;align-items:center;background:linear-gradient(90deg,#101713e8,transparent),url('potrero-de-los-sauces-en-potrero-de-garay-index.jpeg') center/cover}
+.hero{min-height:620px;padding:100px 9%;display:flex;align-items:center;background:linear-gradient(90deg,#101713e8,transparent),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800') center/cover}
 .hero div{max-width:650px}
 .small{color:#c6ad7b;letter-spacing:4px;font-size:12px}
 h1{font-size:clamp(42px,7vw,76px);margin:25px 0}
@@ -133,7 +133,13 @@ h2{font-size:30px}
 <p>Un espacio para disfrutar del sol y contemplar el paisaje.</p>
 </div>
 <div class="card">
-<img src="https://images.unsplash.com/p…
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Entorno natural">
+<h3>Entorno natural</h3>
+<p>El río, el lago y las sierras como protagonistas.</p>
+</div>
+</div>
+</section>
+
 <section id="reservas">
 <div class="small">PLANIFICÁ TU ESTADÍA</div>
 <h2>Tu próxima estadía comienza acá.</h2>
@@ -824,7 +830,7 @@ async function calcularEstadia(){
 
   texto+="\n¿Me pueden confirmar la disponibilidad y cómo avanzar con la reserva?";
 
-  boton.href="https://wa.me/5493516196890?text="+encodeURIComponent(texto);
+  boton.href="https://wa.me/?text="+encodeURIComponent(texto);
   boton.style.display="inline-block";
 
  }catch(error){
@@ -869,31 +875,5 @@ document.getElementById("checkin").addEventListener("change",()=>{
 
 cargarTarifas();
 </script>
-<a href="https://wa.me/5493516196890"
-   class="whatsapp-float"
-   target="_blank"
-   rel="noopener"
-   aria-label="Contactar por WhatsApp">
-  <span>WhatsApp</span> 🟢
-</a>
-
-<style>
-.whatsapp-float {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 9999;
-  background: #25D366;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 50px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 4px 12px #0005;
-}
-.whatsapp-float:hover {
-  background: #1ebe5d;
-}
-</style>
 </body>
 </html>
