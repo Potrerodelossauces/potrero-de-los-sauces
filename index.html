@@ -1011,7 +1011,7 @@ function showHousePhotos(category) {
     img.alt = category;
     img.style.cssText = "width:100%;height:200px;object-fit:cover;cursor:pointer";
     img.addEventListener("click", function() {
-      openHousePhoto(url);
+      openHousePhoto(url, category);
     });
     grid.appendChild(img);
   });
@@ -1019,7 +1019,7 @@ function showHousePhotos(category) {
   housePhotos.appendChild(grid);
 }
 
-function openHousePhoto(url, category) {
+function openHousePhoto(url) {
   const viewer = document.createElement("div");
   viewer.style.cssText = "position:fixed;inset:0;background:#000e;z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px";
 
