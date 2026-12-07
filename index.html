@@ -1,4 +1,19 @@
-<!DOCTYPE html>
+[14:28, 7/12/2026] Raul H. Silva: <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potrero de los Sauces</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111815;color:white;font-family:Arial,sans-serif}
+header{padding:25px 7%;background:#101713;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.logo{font-size:19px;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
+.hero{min-height:620px;padding:100px 9%;display:flex;align-items:center;background:linear-gradient(90deg,#101713e8,transparent),url('https://images.unsplash.co…
+[14:42, 7/12/2026] Raul H. Silva: <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -72,17 +87,20 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .availability-success{margin-top:14px;padding:12px;background:#20392b;color:#a8dfb6;font-size:13px;line-height:1.6}
 
 /* PROMOCIONES */
-.promotion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.promotion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
 .promotion-card{background:#27352d;border:1px solid #435046;padding:25px;display:flex;flex-direction:column;min-height:260px}
+.promotion-card.permanent{border-color:#8b7952;background:linear-gradient(145deg,#2b3a30,#202c25)}
 .promotion-tag{color:#c6ad7b;font-size:11px;letter-spacing:2px;margin-bottom:18px}
 .promotion-card h3{font-size:23px;font-weight:400;margin-bottom:12px}
 .promotion-card p{color:#d0d7d1;line-height:1.6;font-size:14px;margin-bottom:12px}
 .promotion-discount{color:#c6ad7b;font-size:32px;font-weight:bold;margin:12px 0}
 .promotion-conditions{color:#aeb8b0;font-size:12px;line-height:1.7;margin-top:auto;padding-top:15px}
-.promotion-empty{color:#aeb8b0;font-size:14px;line-height:1.7;margin-top:25px}
+.promotion-empty{color:#aeb8b0;font-size:14px;line-height:1.7;margin-top:20px}
 .promotion-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
 .promotion-admin-actions button{background:#435046;color:white;border:0;padding:9px 12px;cursor:pointer}
 .promotion-admin-actions .delete-promotion{background:#69443e}
+.promotion-subtitle{font-size:22px;font-weight:400;margin-top:48px;color:#fff}
+.promotion-intro{color:#d0d7d1;line-height:1.7;font-size:14px;margin-top:10px}
 
 @media(max-width:700px){
 .cards,.promotion-grid{grid-template-columns:1fr}
@@ -145,12 +163,37 @@ h2{font-size:30px}
 <!-- PROMOCIONES PÚBLICAS -->
 <section class="dark" id="promociones">
 <div class="small">OFERTAS Y BENEFICIOS</div>
-<h2>Promociones especiales.</h2>
-<p class="description">Más noches para disfrutar. Descubrí nuestros paquetes y beneficios especiales para tu estadía.</p>
-<div class="promotion-grid" id="publicPromotions">
-<p class="promotion-empty">Cargando promociones...</p>
+<h2>Más noches para disfrutar.</h2>
+<p class="description">Cuanto más tiempo te quedás, más disfrutás. Descubrí nuestros beneficios y packs especiales.</p>
+
+<div class="promotion-grid">
+
+<div class="promotion-card permanent">
+<div class="promotion-tag">BENEFICIO PERMANENTE</div>
+<h3>Una semana para disfrutar</h3>
+<div class="promotion-discount">10% OFF</div>
+<p>Elegí una estadía de 7 noches y disfrutá de un beneficio especial.</p>
+<div class="promotion-conditions">Válido para estadías de 7 noches o más.</div>
 </div>
-<p class="note">Las promociones están sujetas a fechas, cantidad mínima de noches y disponibilidad. El beneficio se calcula al consultar tu estadía.</p>
+
+<div class="promotion-card permanent">
+<div class="promotion-tag">BENEFICIO PERMANENTE</div>
+<h3>Una experiencia más larga</h3>
+<div class="promotion-discount">15% OFF</div>
+<p>Quedate 10 noches y disfrutá todavía más de Potrero de los Sauces.</p>
+<div class="promotion-conditions">Válido para estadías de 10 noches o más.</div>
+</div>
+
+</div>
+
+<h3 class="promotion-subtitle">PACKS Y FECHAS ESPECIALES</h3>
+<p class="promotion-intro">Propuestas especiales para disfrutar momentos únicos durante el año.</p>
+
+<div class="promotion-grid" id="publicPromotions">
+<p class="promotion-empty">Estamos preparando nuevos packs especiales. Muy pronto vas a encontrar más propuestas.</p>
+</div>
+
+<p class="note">Los beneficios y promociones están sujetos a disponibilidad y condiciones. El descuento aplicable se calcula al consultar tu estadía.</p>
 </section>
 
 <section id="reservas">
@@ -242,7 +285,7 @@ h2{font-size:30px}
 
 <div class="admin-section">
 <h4>4. DESCUENTOS POR ESTADÍA</h4>
-<p class="note">Definí cuántas noches como mínimo debe durar una estadía para recibir un descuento.</p>
+<p class="note">Definí cuántas noches como mínimo debe durar una estadía para recibir un descuento. Para los beneficios publicados, configurá 7 noches con 10% y 10 noches con 15%.</p>
 <div class="admin-form">
 <div class="field"><label>MÍNIMO DE NOCHES</label><input class="admin-input" id="discountNights" type="number" min="1" placeholder="Ej. 7"></div>
 <div class="field"><label>DESCUENTO PORCENTUAL</label><input class="admin-input" id="discountPercent" type="number" min="0" max="100" step="0.01" placeholder="Ej. 10"></div>
@@ -251,10 +294,9 @@ h2{font-size:30px}
 <div class="admin-list" id="discountsList"></div>
 </div>
 
-<!-- ADMINISTRACIÓN DE PROMOCIONES -->
 <div class="admin-section">
-<h4>5. PROMOCIONES ESPECIALES</h4>
-<p class="note">Creá paquetes de noches, ofertas para Navidad, Año Nuevo, Carnaval o cualquier fecha especial. Las promociones habilitadas se muestran en la página pública.</p>
+<h4>5. PROMOCIONES Y PACKS ESPECIALES</h4>
+<p class="note">Creá paquetes de noches, ofertas para Navidad, Año Nuevo, Carnaval o cualquier fecha especial. Las promociones habilitadas se muestran debajo de los beneficios permanentes en la página pública.</p>
 
 <div class="admin-form">
 <div class="field">
@@ -287,7 +329,7 @@ h2{font-size:30px}
 </div>
 </div>
 
-<button class="admin-button" id="addPromotion">PUBLICAR PROMOCIÓN</button>
+<button class="admin-button" id="addPromotion">PUBLICAR PACK / PROMOCIÓN</button>
 <div class="admin-message" id="promotionMessage"></div>
 <div class="admin-list" id="promotionsAdminList"></div>
 </div>
@@ -532,7 +574,7 @@ async function agregarDescuento(){
  await cargarDescuentos();mensaje("adminMessage","Descuento guardado correctamente.");
 }
 
-/* PROMOCIONES PÚBLICAS */
+/* PACKS Y PROMOCIONES PÚBLICAS */
 
 async function cargarPromocionesPublicas(){
  const contenedor=document.getElementById("publicPromotions");
@@ -550,12 +592,12 @@ async function cargarPromocionesPublicas(){
 
  if(error){
   console.error("Error al cargar promociones:",error);
-  contenedor.innerHTML='<p class="promotion-empty">En este momento no pudimos cargar las promociones.</p>';
+  contenedor.innerHTML='<p class="promotion-empty">En este momento no pudimos cargar los packs especiales.</p>';
   return;
  }
 
  if(!data || data.length===0){
-  contenedor.innerHTML='<p class="promotion-empty">Estamos preparando nuevas promociones. Consultanos por próximas ofertas.</p>';
+  contenedor.innerHTML='<p class="promotion-empty">Estamos preparando nuevos packs especiales. Muy pronto vas a encontrar más propuestas.</p>';
   return;
  }
 
@@ -565,7 +607,7 @@ async function cargarPromocionesPublicas(){
 
   const etiqueta=document.createElement("div");
   etiqueta.className="promotion-tag";
-  etiqueta.textContent="PROMOCIÓN ESPECIAL";
+  etiqueta.textContent="PACK ESPECIAL";
 
   const titulo=document.createElement("h3");
   titulo.textContent=p.name;
@@ -587,7 +629,7 @@ async function cargarPromocionesPublicas(){
 
   condiciones.textContent=
    noches+
-   " · Válida del "+fechaLegible(p.valid_from)+
+   " · Válido del "+fechaLegible(p.valid_from)+
    " al "+fechaLegible(p.valid_until);
 
   tarjeta.append(etiqueta,titulo,descuento,descripcion,condiciones);
@@ -612,7 +654,7 @@ async function cargarPromocionesAdmin(){
  }
 
  if(!data || data.length===0){
-  lista.textContent="Todavía no creaste promociones.";
+  lista.textContent="Todavía no creaste packs especiales.";
   return;
  }
 
@@ -627,7 +669,7 @@ async function cargarPromocionesAdmin(){
    " · Desde "+p.minimum_nights+" noches"+
    (p.maximum_nights!==null?" hasta "+p.maximum_nights+" noches":"")+
    " · "+p.valid_from+" al "+p.valid_until+
-   (p.enabled?" · PUBLICADA":" · PAUSADA");
+   (p.enabled?" · PUBLICADO":" · PAUSADO");
 
   const acciones=document.createElement("div");
   acciones.className="promotion-admin-actions";
@@ -713,7 +755,7 @@ async function agregarPromocion(){
   cargarPromocionesPublicas()
  ]);
 
- mensaje("promotionMessage","Promoción publicada correctamente.");
+ mensaje("promotionMessage","Pack publicado correctamente.");
 }
 
 async function cambiarEstadoPromocion(id,enabled){
@@ -732,11 +774,11 @@ async function cambiarEstadoPromocion(id,enabled){
   cargarPromocionesPublicas()
  ]);
 
- mensaje("promotionMessage",enabled?"Promoción publicada.":"Promoción pausada.");
+ mensaje("promotionMessage",enabled?"Pack publicado.":"Pack pausado.");
 }
 
 async function eliminarPromocion(id){
- if(!confirm("¿Querés eliminar esta promoción?"))return;
+ if(!confirm("¿Querés eliminar este pack o promoción?"))return;
 
  const {error}=await supabaseClient
   .from("promotions")
@@ -753,7 +795,7 @@ async function eliminarPromocion(id){
   cargarPromocionesPublicas()
  ]);
 
- mensaje("promotionMessage","Promoción eliminada.");
+ mensaje("promotionMessage","Pack eliminado.");
 }
 
 /* FECHAS NO DISPONIBLES */
