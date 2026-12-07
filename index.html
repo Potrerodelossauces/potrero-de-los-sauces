@@ -18,6 +18,7 @@ nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
 h1{font-size:clamp(42px,7vw,76px);margin:25px 0}
 .hero p,.description{font-size:18px;line-height:1.8;color:#d4dbd6}
 .btn,.booking-button{display:inline-block;background:#c6ad7b;color:#111;padding:15px 22px;margin-top:20px;text-decoration:none;font-weight:bold;font-size:12px;border:0;cursor:pointer}
+.booking-button:disabled{opacity:.55;cursor:wait}
 section{padding:85px 9%}
 h2{font-size:38px;font-weight:400;margin:20px 0}
 .dark{background:#1b2721}
@@ -60,6 +61,15 @@ footer{text-align:center;padding:35px;color:#aaa;font-size:13px}
 .close-button{background:#435046!important;color:white!important}
 .admin-button{padding:12px 17px;background:#c6ad7b;color:#111;border:0;font-weight:bold;cursor:pointer;margin-top:10px}
 .cancel-edit-button{padding:12px 17px;background:#435046;color:white;border:0;font-weight:bold;cursor:pointer;margin-top:10px;margin-left:8px}
+.availability-title{margin-top:22px;color:#c6ad7b;font-size:14px;letter-spacing:1px}
+.availability-summary{margin-top:12px;padding:14px;background:#1b2721;border-left:3px solid #c6ad7b}
+.availability-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.availability-day{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#1b2721;font-size:13px}
+.day-free{color:#8fd6a4}
+.day-busy{color:#f0a19a}
+.status-text{font-size:11px;font-weight:bold}
+.availability-warning{margin-top:14px;padding:12px;background:#3b3024;color:#f1d6a5;font-size:13px;line-height:1.6}
+.availability-success{margin-top:14px;padding:12px;background:#20392b;color:#a8dfb6;font-size:13px;line-height:1.6}
 @media(max-width:700px){
 .cards{grid-template-columns:1fr}
 header{display:block}
@@ -68,7 +78,7 @@ nav a{margin-right:12px;margin-left:0}
 .hero{min-height:550px}
 section{padding:65px 7%}
 .booking-box{padding:18px}
-.booking-fields,.admin-grid,.admin-form{grid-template-columns:1fr}
+.booking-fields,.admin-grid,.admin-form,.availability-list{grid-template-columns:1fr}
 h2{font-size:30px}
 }
 </style>
@@ -146,7 +156,7 @@ h2{font-size:30px}
 </div>
 <div class="booking-result" id="quoteResult">Seleccioná las fechas y la cantidad de personas para consultar el precio.</div>
 <button class="booking-button" id="calculateButton">CALCULAR MI ESTADÍA</button>
-<a class="booking-button" id="whatsappBooking" href="#" style="display:none">CONSULTAR POR WHATSAPP</a>
+<a class="booking-button" id="whatsappBooking" href="#" target="_blank" rel="noopener" style="display:none">CONSULTAR POR WHATSAPP</a>
 <p class="note">El cálculo es orientativo y no confirma una reserva. La estadía queda sujeta a confirmación.</p>
 </div>
 
@@ -215,11 +225,9 @@ h2{font-size:30px}
 <div class="admin-list" id="discountsList"></div>
 </div>
 
-<!-- SECCIÓN 5: FECHAS NO DISPONIBLES -->
 <div class="admin-section">
 <h4>5. FECHAS NO DISPONIBLES</h4>
 <p class="note">Bloqueá períodos por reservas confirmadas, uso personal, mantenimiento u otros motivos. Esta información solo se muestra dentro del panel privado.</p>
-
 <div class="admin-form">
 <div class="field">
 <label>FECHA DE INICIO</label>
@@ -239,10 +247,8 @@ h2{font-size:30px}
 </select>
 </div>
 </div>
-
 <button class="admin-button" id="saveBlock">GUARDAR BLOQUEO</button>
 <button class="cancel-edit-button" id="cancelBlockEdit" style="display:none">CANCELAR EDICIÓN</button>
-
 <div class="admin-message" id="blockMessage"></div>
 <div class="admin-list" id="blockedDatesList"></div>
 </div>
@@ -276,7 +282,7 @@ h2{font-size:30px}
 <div class="small">TU PRÓXIMA EXPERIENCIA</div>
 <h2>El lugar te está esperando.</h2>
 <p>Consultá disponibilidad y reservas.</p>
-<a class="btn" href="https://wa.me/" target="_blank">CONSULTAR POR WHATSAPP</a>
+<a class="btn" href="https://wa.me/" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP</a>
 </section>
 
 <footer>
@@ -311,6 +317,11 @@ const formatoPesos = new Intl.NumberFormat("es-AR",{style:"currency",currency:"A
 
 function mensaje(id,texto){
  document.getElementById(id).textContent=texto;
+}
+
+function fechaLegible(fecha){
+ const partes=fecha.split("-");
+ return partes[2]+"/"+partes[1]+"/"+partes[0];
 }
 
 async function cargarTarifas(){
@@ -454,7 +465,7 @@ async function agregarDescuento(){
  await cargarDescuentos();mensaje("adminMessage","Descuento guardado correctamente.");
 }
 
-/* FUNCIONES DE FECHAS NO DISPONIBLES */
+/* FECHAS NO DISPONIBLES */
 
 async function cargarBloqueos(){
  const {data,error}=await supabaseClient
@@ -522,9 +533,10 @@ async function guardarBloqueo(){
   return;
  }
 
+ const estabaEditando=bloqueoEditandoId!==null;
  let consulta;
 
- if(bloqueoEditandoId!==null){
+ if(estabaEditando){
   consulta=await supabaseClient
    .from("blocked_dates")
    .update({start_date,end_date,reason})
@@ -543,9 +555,9 @@ async function guardarBloqueo(){
  cancelarEdicionBloqueo();
  await cargarBloqueos();
 
- mensaje("blockMessage",bloqueoEditandoId===null
-  ?"Bloqueo guardado correctamente."
-  :"Bloqueo actualizado correctamente.");
+ mensaje("blockMessage",estabaEditando
+  ?"Bloqueo actualizado correctamente."
+  :"Bloqueo guardado correctamente.");
 }
 
 function editarBloqueo(b){
@@ -616,12 +628,16 @@ async function cerrarSesion(){
  mensaje("blockMessage","");
 }
 
-function calcularEstadia(){
+/* COTIZADOR: PRECIO + DISPONIBILIDAD */
+
+async function calcularEstadia(){
  const ingresoTexto=document.getElementById("checkin").value;
  const salidaTexto=document.getElementById("checkout").value;
  const personas=Number(document.getElementById("guests").value);
  const resultado=document.getElementById("quoteResult");
  const boton=document.getElementById("whatsappBooking");
+ const calcular=document.getElementById("calculateButton");
+
  boton.style.display="none";
 
  if(!ingresoTexto||!salidaTexto){
@@ -629,31 +645,162 @@ function calcularEstadia(){
   return;
  }
 
- const ingreso=new Date(ingresoTexto+"T12:00:00");
- const salida=new Date(salidaTexto+"T12:00:00");
- const hoy=new Date();hoy.setHours(0,0,0,0);
-
- if(ingreso<hoy||salida<=ingreso){
-  resultado.textContent="Revisá las fechas: la salida debe ser posterior al ingreso y no se pueden elegir fechas pasadas.";
+ if(salidaTexto<=ingresoTexto){
+  resultado.textContent="La fecha de salida debe ser posterior a la fecha de ingreso.";
   return;
  }
 
- const noches=Math.round((salida-ingreso)/86400000);
- const precioNoche=tarifas[personas];
+ const hoy=new Date();
+ const hoyTexto=hoy.getFullYear()+"-"+String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
 
- if(precioNoche===undefined||precioNoche<=0){
-  resultado.textContent="Todavía no hay una tarifa cargada para esa cantidad de personas. Consultanos por WhatsApp.";
+ if(ingresoTexto<hoyTexto){
+  resultado.textContent="No se pueden elegir fechas pasadas.";
   return;
  }
 
- const total=precioNoche*noches;
+ const noches=Math.round(
+  (new Date(salidaTexto+"T12:00:00")-new Date(ingresoTexto+"T12:00:00"))/86400000
+ );
 
- resultado.innerHTML="<strong>"+noches+(noches===1?" noche":" noches")+"</strong><br>Huéspedes: <strong>"+personas+"</strong><br>Precio por noche: <strong>"+formatoPesos.format(precioNoche)+"</strong><br>Total base estimado: <strong>"+formatoPesos.format(total)+"</strong>";
+ calcular.disabled=true;
+ calcular.textContent="CONSULTANDO...";
+ resultado.textContent="Calculando el precio y comprobando la disponibilidad...";
 
- const texto="Hola! Quisiera consultar por Potrero de los Sauces. Ingreso: "+ingresoTexto+". Salida: "+salidaTexto+". Personas: "+personas+". Noches: "+noches+". Total base estimado: "+formatoPesos.format(total)+". ¿Me confirman disponibilidad y condiciones?";
+ try{
+  const [cotizacion,disponibilidad]=await Promise.all([
+   supabaseClient.rpc("quote_stay",{
+    p_check_in:ingresoTexto,
+    p_check_out:salidaTexto,
+    p_guest_count:personas
+   }),
+   supabaseClient.rpc("check_stay_availability",{
+    p_check_in:ingresoTexto,
+    p_check_out:salidaTexto
+   })
+  ]);
 
- boton.href="https://wa.me/?text="+encodeURIComponent(texto);
- boton.style.display="inline-block";
+  if(cotizacion.error){
+   throw new Error("No se pudo calcular el precio: "+cotizacion.error.message);
+  }
+
+  if(disponibilidad.error){
+   throw new Error("No se pudo comprobar la disponibilidad: "+disponibilidad.error.message);
+  }
+
+  const precio=cotizacion.data && cotizacion.data[0];
+  const dias=disponibilidad.data||[];
+
+  if(!precio){
+   throw new Error("No se recibió el resultado del cálculo.");
+  }
+
+  if(dias.length!==noches){
+   throw new Error("La consulta de disponibilidad no devolvió todas las noches. Por favor, intentá nuevamente.");
+  }
+
+  const ocupados=dias.filter(d=>d.available===false);
+  const libres=dias.filter(d=>d.available===true);
+
+  resultado.innerHTML="";
+
+  const resumen=document.createElement("div");
+  resumen.innerHTML=
+   "<strong>"+precio.nights+(Number(precio.nights)===1?" noche":" noches")+"</strong><br>"+
+   "Huéspedes: <strong>"+personas+"</strong><br>"+
+   "Subtotal: <strong>"+formatoPesos.format(Number(precio.base_total))+"</strong><br>"+
+   "Descuento: <strong>"+Number(precio.discount_percent)+"%</strong><br>"+
+   "Total estimado: <strong>"+formatoPesos.format(Number(precio.total_price))+"</strong>";
+  resultado.appendChild(resumen);
+
+  if(Number(precio.discount_percent)>0){
+   const ahorro=Number(precio.base_total)-Number(precio.total_price);
+   const detalle=document.createElement("p");
+   detalle.className="note";
+   detalle.textContent="Tu ahorro por estadía: "+formatoPesos.format(ahorro);
+   resultado.appendChild(detalle);
+  }
+
+  const titulo=document.createElement("div");
+  titulo.className="availability-title";
+  titulo.textContent="DISPONIBILIDAD DE TU BÚSQUEDA";
+  resultado.appendChild(titulo);
+
+  const resumenDisponibilidad=document.createElement("div");
+  resumenDisponibilidad.className="availability-summary";
+
+  if(ocupados.length===0){
+   resumenDisponibilidad.classList.add("availability-success");
+   resumenDisponibilidad.textContent="Todas las noches consultadas figuran disponibles. La reserva queda sujeta a confirmación.";
+  }else if(libres.length===0){
+   resumenDisponibilidad.classList.add("availability-warning");
+   resumenDisponibilidad.textContent="No hay disponibilidad en las fechas seleccionadas. Podés modificar tu búsqueda o consultarnos por WhatsApp.";
+  }else{
+   resumenDisponibilidad.classList.add("availability-warning");
+   resumenDisponibilidad.textContent="Disponibilidad parcial: encontramos "+ocupados.length+" "+(ocupados.length===1?"noche ocupada":"noches ocupadas")+" dentro de tu búsqueda.";
+  }
+
+  resultado.appendChild(resumenDisponibilidad);
+
+  const lista=document.createElement("div");
+  lista.className="availability-list";
+
+  dias.forEach(d=>{
+   const fila=document.createElement("div");
+   fila.className="availability-day";
+
+   const fecha=document.createElement("span");
+   fecha.textContent=fechaLegible(d.stay_date);
+
+   const estado=document.createElement("strong");
+   estado.className="status-text "+(d.available?"day-free":"day-busy");
+   estado.textContent=d.available?"DISPONIBLE":"OCUPADO";
+
+   fila.append(fecha,estado);
+   lista.appendChild(fila);
+  });
+
+  resultado.appendChild(lista);
+
+  if(Number(noches)<Number(precio.minimum_nights)){
+   const minimo=document.createElement("div");
+   minimo.className="availability-warning";
+   minimo.textContent="Esta estadía requiere un mínimo de "+precio.minimum_nights+" noches según las condiciones de las fechas seleccionadas.";
+   resultado.appendChild(minimo);
+  }
+
+  const fechasOcupadas=ocupados.map(d=>fechaLegible(d.stay_date));
+  const fechasLibres=libres.map(d=>fechaLegible(d.stay_date));
+
+  let texto="Hola! Quisiera consultar por Potrero de los Sauces."+
+   "\nIngreso: "+ingresoTexto+
+   "\nSalida: "+salidaTexto+
+   "\nPersonas: "+personas+
+   "\nNoches: "+noches+
+   "\nPrecio total estimado: "+formatoPesos.format(Number(precio.total_price))+
+   "\nDescuento aplicado: "+Number(precio.discount_percent)+"%.";
+
+  if(fechasOcupadas.length){
+   texto+="\nNoches ocupadas: "+fechasOcupadas.join(", ")+".";
+  }else{
+   texto+="\nLa búsqueda muestra todas las noches disponibles.";
+  }
+
+  if(fechasLibres.length){
+   texto+="\nNoches disponibles: "+fechasLibres.join(", ")+".";
+  }
+
+  texto+="\n¿Me pueden confirmar la disponibilidad y cómo avanzar con la reserva?";
+
+  boton.href="https://wa.me/?text="+encodeURIComponent(texto);
+  boton.style.display="inline-block";
+
+ }catch(error){
+  console.error(error);
+  resultado.textContent=error.message||"Ocurrió un error al consultar. Por favor, intentá nuevamente.";
+ }finally{
+  calcular.disabled=false;
+  calcular.textContent="CALCULAR MI ESTADÍA";
+ }
 }
 
 document.getElementById("calculateButton").addEventListener("click",calcularEstadia);
@@ -679,7 +826,12 @@ document.getElementById("closeLogin").addEventListener("click",()=>{
 });
 
 document.getElementById("checkin").addEventListener("change",()=>{
- document.getElementById("checkout").min=document.getElementById("checkin").value;
+ const ingreso=document.getElementById("checkin").value;
+ const salida=document.getElementById("checkout");
+ salida.min=ingreso;
+ if(salida.value && salida.value<=ingreso){
+  salida.value="";
+ }
 });
 
 cargarTarifas();
