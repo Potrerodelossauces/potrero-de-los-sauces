@@ -1002,6 +1002,45 @@ function showHouseCategories() {
 function showHousePhotos(category) {
   housePhotos.innerHTML = "<h3 style='margin:25px 0 15px;color:#c6ad7b'>" + category + "</h3>";
 
+  if (category === "Servicios y comodidades") {
+    housePhotos.innerHTML += `
+      <div style="max-width:750px;margin:20px auto;color:white;line-height:1.8">
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">🍽️ Cocina equipada</h3>
+          <p>Heladera y freezer, anafe de inducción, horno eléctrico, extractor, lavavajillas, máquina de hielo, pava eléctrica y utensilios de cocina.</p>
+        </div>
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">🛏️ Descanso y confort</h3>
+          <p>Capacidad para hasta 12 huéspedes, dormitorios equipados y televisores.</p>
+        </div>
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">🌡️ Climatización y agua caliente</h3>
+          <p>Aire acondicionado, calefacción por radiadores, hogar y sistema solar de agua caliente.</p>
+        </div>
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">📶 Tecnología y conectividad</h3>
+          <p>Internet Starlink y equipamiento tecnológico para disfrutar de una estadía conectada.</p>
+        </div>
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">🎤 Entretenimiento</h3>
+          <p>Equipo de karaoke con micrófonos y espacios para compartir momentos en familia o con amigos.</p>
+        </div>
+
+        <div style="padding:18px;margin-bottom:15px;background:#27352d;border-radius:10px">
+          <h3 style="color:#c6ad7b">🚣 Espacios exteriores</h3>
+          <p>Piscina con solárium, deck, asador y dos kayaks.</p>
+        </div>
+
+      </div>
+    `;
+    return;
+  }
+
   const grid = document.createElement("div");
   grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px";
 
@@ -1018,7 +1057,6 @@ function showHousePhotos(category) {
 
   housePhotos.appendChild(grid);
 }
-
 function openHousePhoto(url, category) {
 
   const descriptions = {
