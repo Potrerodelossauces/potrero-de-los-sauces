@@ -94,6 +94,32 @@ section{padding:65px 7%}
 .booking-fields,.admin-grid,.admin-form,.availability-list{grid-template-columns:1fr}
 h2{font-size:30px}
 }
+ /* GALERÍA DE LA CASA */
+.house-gallery-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.90);
+  z-index:9999;
+  padding:20px;
+  overflow-y:auto;
+}
+
+.house-gallery-box{
+  max-width:1000px;
+  margin:40px auto;
+  background:#1b2721;
+  padding:30px;
+  position:relative;
+}
+
+.house-gallery-close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  cursor:pointer;
+  font-size:22px;
+}
 </style>
 </head>
 
