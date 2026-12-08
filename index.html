@@ -1133,17 +1133,20 @@ const customPhotos = {
   img.style.cssText = "max-width:95%;max-height:65vh;object-fit:contain";
 
   const title = document.createElement("h2");
-  title.textContent = url === "potrero-de-los-sauces-suite1.jpeg"
-  ? "Suite principal | El paisaje se mete en tu habitación"
-  : category;
+  title.textContent = customPhotos[url]
+  ? customPhotos[url].title
+  : url === "potrero-de-los-sauces-suite1.jpeg"
+    ? "Suite principal | El paisaje se mete en tu habitación"
+    : category;
   title.style.cssText = "color:#c6ad7b;margin:20px 0 10px;text-align:center";
 
   const description = document.createElement("p");
-  description.textContent = url === "potrero-de-los-sauces-suite1.jpeg"
-  ? "Una suite donde el paisaje parece formar parte del ambiente. Sus amplios ventanales y su balcón privado enmarcan una vista espectacular del Lago Los Molinos y las sierras, como una postal que cambia a cada momento."
-  : descriptions[category] || "";
+  description.textContent = customPhotos[url]
+  ? customPhotos[url].description
+  : url === "potrero-de-los-sauces-suite1.jpeg"
+    ? "Una suite donde el paisaje parece formar parte del ambiente. Sus amplios ventanales y su balcón privado enmarcan una vista espectacular del Lago Los Molinos y las sierras, como una postal que cambia a cada momento."
+    : descriptions[category] || "";
   description.style.cssText = "color:white;max-width:650px;text-align:center;line-height:1.7;font-size:16px";
-
   const close = document.createElement("button");
   close.textContent = "✕ Cerrar";
   close.style.cssText = "margin-top:20px;padding:10px 20px;background:#27352d;color:white;border:1px solid #c6ad7b;cursor:pointer";
