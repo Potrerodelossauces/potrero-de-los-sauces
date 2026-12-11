@@ -1387,18 +1387,22 @@ function openPoolPhoto(url) {
 }
 </script>
  <script>
-const natureGalleryData = [
-  {
-    title: "Naturaleza",
-    description: "Potrero de los Sauces te invita a descubrir un entorno natural lleno de vida. Patos, teros y distintas especies de aves encuentran su lugar entre la vegetación, el río y el lago. Muy cerca se encuentra el río Los Espinillos, reconocido por sus aguas transparentes y por la pesca de truchas. También podés disfrutar del Lago Los Molinos, ideal para actividades náuticas y pesca.",
+const natureGalleryData = {
+  "Naturaleza": {
     photos: [
       ["naturaleza-1.jpg", "Aves y fauna autóctona"],
       ["naturaleza-2.jpg", "Río Los Espinillos"],
       ["naturaleza-3.jpg", "Lago Los Molinos"]
-    ]
+    ],
+    description: "Potrero de los Sauces te invita a descubrir un entorno natural lleno de vida. La vegetación autóctona y la diversidad de aves y fauna silvestre forman parte del paisaje y le dan vida a este entorno natural. Muy cerca se encuentra el río Los Espinillos, reconocido por sus aguas transparentes y por la pesca de truchas. También podés disfrutar del Lago Los Molinos, ideal para actividades náuticas y pesca."
   },
-  {
-    title: "Actividades",
+
+  "Actividades": {
+    photos: [
+      ["actividad-1.jpg", "Paseos en kayak"],
+      ["actividad-2.jpg", "Senderismo"],
+      ["actividad-3.jpg", "Aventura en el río"]
+    ],
     description: "La naturaleza también se disfruta en movimiento. La zona ofrece experiencias para quienes buscan aventura, recreación y contacto con el entorno.",
     activities: [
       "Actividades náuticas y navegación por el lago.",
@@ -1407,34 +1411,29 @@ const natureGalleryData = [
       "Avistaje de aves.",
       "Cabalgatas (servicio disponible con reserva anticipada).",
       "Paseos en kayak (un kayak incluido para uso diario durante la estadía)."
-    ],
-    photos: [
-      ["actividad-1.jpg", "Paseos en kayak"],
-      ["actividad-2.jpg", "Senderismo y recorridos"],
-      ["actividad-3.jpg", "Aventura en el río"]
     ]
   },
-  {
-    title: "Lugares cercanos de interés",
-    description: "Potrero de los Sauces se encuentra en un punto estratégico del Valle de Calamuchita. Desde aquí podés llegar fácilmente a distintos destinos turísticos y combinar descanso, naturaleza, gastronomía y paseos.",
+
+  "Lugares cercanos de interés": {
     photos: [
       ["destino-los-reartes.jpg", "Los Reartes · 10 km"],
       ["destino-villa-general-belgrano.jpg", "Villa General Belgrano · 17 km"],
       ["destino-santa-rosa.jpg", "Santa Rosa de Calamuchita · 29 km"],
       ["destino-alta-gracia.jpg", "Alta Gracia · 39 km"],
       ["destino-la-cumbrecita.jpg", "La Cumbrecita · 45 km"]
-    ]
+    ],
+    description: "Potrero de los Sauces se encuentra en un punto estratégico del Valle de Calamuchita. Desde aquí podés llegar fácilmente a distintos destinos turísticos y combinar descanso, naturaleza, gastronomía y paseos."
   },
-  {
-    title: "Rincones para descubrir",
-    description: "Hay lugares que no aparecen en los mapas. Pequeños rincones, miradores, senderos y paisajes escondidos que hacen que cada paseo sea una experiencia especial. Te invitamos a descubrirlos y disfrutar de la tranquilidad de este entorno natural.",
+
+  "Rincones para descubrir": {
     photos: [
       ["rincon-1.jpg", "Paisajes para descubrir"],
       ["rincon-2.jpg", "Miradores y senderos"],
       ["rincon-3.jpg", "Rincones especiales"]
-    ]
+    ],
+    description: "Hay lugares que no aparecen en los mapas. Pequeños rincones, miradores, senderos y paisajes escondidos que hacen que cada paseo sea una experiencia especial. Te invitamos a descubrirlos y disfrutar de la tranquilidad de este entorno natural."
   }
-];
+};
 
 const natureModal = document.getElementById("natureGalleryModal");
 const natureCategories = document.getElementById("natureGalleryCategories");
@@ -1442,7 +1441,7 @@ const naturePhotos = document.getElementById("natureGalleryPhotos");
 
 document.getElementById("openNatureGallery").addEventListener("click", function() {
   natureModal.style.display = "block";
-  renderNatureGallery();
+  showNatureCategories();
 });
 
 document.getElementById("natureGalleryClose").addEventListener("click", function() {
@@ -1455,70 +1454,82 @@ natureModal.addEventListener("click", function(event) {
   }
 });
 
-function renderNatureGallery() {
-  natureCategories.style.display = "none";
+function showNatureCategories() {
   natureCategories.innerHTML = "";
   naturePhotos.innerHTML = "";
 
-  natureGalleryData.forEach(function(section) {
-    const block = document.createElement("div");
-    block.style.cssText = "margin:30px 0 40px";
+  Object.keys(natureGalleryData).forEach(function(category) {
+    const button = document.createElement("button");
+    button.textContent = category;
+    button.style.cssText =
+      "background:#27352d;color:white;border:1px solid #59675d;padding:12px 16px;margin:6px;cursor:pointer";
 
-    const title = document.createElement("h3");
-    title.textContent = section.title;
-    title.style.cssText = "margin:25px 0 10px;color:#c6ad7b";
-    block.appendChild(title);
-
-    const description = document.createElement("p");
-    description.textContent = section.description;
-    description.style.cssText = "line-height:1.7;margin-bottom:18px";
-    block.appendChild(description);
-
-    if (section.activities) {
-      const list = document.createElement("ul");
-      list.style.cssText = "line-height:1.9;margin:0 0 20px;padding-left:22px";
-
-      section.activities.forEach(function(activity) {
-        const item = document.createElement("li");
-        item.textContent = activity;
-        list.appendChild(item);
-      });
-
-      block.appendChild(list);
-    }
-
-    const grid = document.createElement("div");
-    grid.style.cssText =
-      "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px";
-
-    section.photos.forEach(function(photo) {
-      const card = document.createElement("div");
-
-      const img = document.createElement("img");
-      img.src = photo[0];
-      img.alt = photo[1];
-      img.style.cssText =
-        "width:100%;height:200px;object-fit:cover;cursor:pointer;border-radius:8px";
-
-      img.addEventListener("click", function() {
-        openNaturePhoto(photo[0], section.title, photo[1], section.description);
-      });
-
-      const caption = document.createElement("p");
-      caption.textContent = photo[1];
-      caption.style.cssText = "margin:8px 0;color:#c6ad7b";
-
-      card.appendChild(img);
-      card.appendChild(caption);
-      grid.appendChild(card);
+    button.addEventListener("click", function() {
+      showNaturePhotos(category);
     });
 
-    block.appendChild(grid);
-    naturePhotos.appendChild(block);
+    natureCategories.appendChild(button);
   });
 }
 
-function openNaturePhoto(filename, category, photoTitle, descriptionText) {
+function showNaturePhotos(category) {
+  naturePhotos.innerHTML = "";
+
+  const info = natureGalleryData[category];
+
+  const title = document.createElement("h3");
+  title.textContent = category;
+  title.style.cssText = "margin:25px 0 10px;color:#c6ad7b";
+  naturePhotos.appendChild(title);
+
+  const description = document.createElement("p");
+  description.textContent = info.description;
+  description.style.cssText = "line-height:1.7;margin-bottom:18px";
+  naturePhotos.appendChild(description);
+
+  if (info.activities) {
+    const list = document.createElement("ul");
+    list.style.cssText = "line-height:1.9;margin:0 0 20px;padding-left:22px";
+
+    info.activities.forEach(function(activity) {
+      const item = document.createElement("li");
+      item.textContent = activity;
+      list.appendChild(item);
+    });
+
+    naturePhotos.appendChild(list);
+  }
+
+  const grid = document.createElement("div");
+  grid.style.cssText =
+    "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px";
+
+  info.photos.forEach(function(photo) {
+    const card = document.createElement("div");
+
+    const img = document.createElement("img");
+    img.src = photo[0];
+    img.alt = photo[1];
+    img.style.cssText =
+      "width:100%;height:200px;object-fit:cover;cursor:pointer;border-radius:8px";
+
+    img.addEventListener("click", function() {
+      openNaturePhoto(photo[0], photo[1], info.description);
+    });
+
+    const caption = document.createElement("p");
+    caption.textContent = photo[1];
+    caption.style.cssText = "margin:8px 0;color:#c6ad7b";
+
+    card.appendChild(img);
+    card.appendChild(caption);
+    grid.appendChild(card);
+  });
+
+  naturePhotos.appendChild(grid);
+}
+
+function openNaturePhoto(filename, photoTitle, descriptionText) {
   const viewer = document.createElement("div");
 
   viewer.style.cssText =
@@ -1527,7 +1538,7 @@ function openNaturePhoto(filename, category, photoTitle, descriptionText) {
   const img = document.createElement("img");
   img.src = filename;
   img.alt = photoTitle;
-  img.style.cssText = "max-width:95%;max-height:60vh;object-fit:contain";
+  img.style.cssText = "max-width:95%;max-height:65vh;object-fit:contain";
 
   const title = document.createElement("h2");
   title.textContent = photoTitle;
