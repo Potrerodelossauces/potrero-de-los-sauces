@@ -1244,5 +1244,137 @@ const customPhotos = {
   document.body.appendChild(viewer);
 }
 </script>
+ <script>
+const poolGalleryData = {
+  "Piscina y relax": [
+    "potrero-de-los-sauces-pileta 1.jpeg",
+    "potrero-de-los-sauces-pileta 2.jpeg",
+    "potrero-de-los-sauces-pileta 3.jpeg",
+    "potrero-de-los-sauces-pileta 4.jpeg",
+    "potrero-de-los-sauces-pileta 5.jpeg"
+  ]
+};
+
+const poolGallery = document.getElementById("poolGalleryModal");
+const poolCategories = document.getElementById("poolGalleryCategories");
+const poolPhotos = document.getElementById("poolGalleryPhotos");
+
+document.getElementById("openPoolGallery").addEventListener("click", function() {
+  poolGallery.style.display = "block";
+  showPoolCategories();
+});
+
+document.getElementById("poolGalleryClose").addEventListener("click", function() {
+  poolGallery.style.display = "none";
+});
+
+poolGallery.addEventListener("click", function(event) {
+  if (event.target === poolGallery) {
+    poolGallery.style.display = "none";
+  }
+});
+
+function showPoolCategories() {
+  poolCategories.innerHTML = "";
+  poolPhotos.innerHTML = "";
+
+  Object.keys(poolGalleryData).forEach(function(category) {
+    const button = document.createElement("button");
+    button.textContent = category;
+    button.style.cssText = "background:#27352d;color:white;border:1px solid #59675d;padding:12px 16px;margin:6px;cursor:pointer";
+    button.addEventListener("click", function() {
+      showPoolPhotos(category);
+    });
+    poolCategories.appendChild(button);
+  });
+}
+
+function showPoolPhotos(category) {
+  poolPhotos.innerHTML = "<h3 style='margin:25px 0 15px;color:#c6ad7b'>" + category + "</h3>";
+
+  const grid = document.createElement("div");
+  grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px";
+
+  poolGalleryData[category].forEach(function(url) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = category;
+    img.style.cssText = "width:100%;height:200px;object-fit:cover;cursor:pointer";
+    img.addEventListener("click", function() {
+      openPoolPhoto(url);
+    });
+    grid.appendChild(img);
+  });
+
+  poolPhotos.appendChild(grid);
+}
+
+function openPoolPhoto(url) {
+  const customPoolPhotos = {
+    "potrero-de-los-sauces-pileta 1.jpeg": {
+      title: "Piscina 1 | Solárium húmedo, cascadas y bar",
+      description: "La piscina con sus dos cascadas de agua en funcionamiento, el solárium húmedo y el sector seco para descansar. El espacio de bar y la vista abierta al paisaje completan este lugar pensado para disfrutar y relajarse."
+    },
+
+    "potrero-de-los-sauces-pileta 2.jpeg": {
+      title: "Piscina 2 | Un lugar para disfrutar la vista",
+      description: "La barra con sus cuatro banquetas y un espacio previsto para desarrollar un futuro bar, con el Lago Los Molinos como protagonista de una vista espectacular."
+    },
+
+    "potrero-de-los-sauces-pileta 3.jpeg": {
+      title: "Piscina 3 | El vuelo de los jotes sobre el lago",
+      description: "Por la altura en la que se encuentra la piscina, es posible contemplar el vuelo de los jotes que sobrevuelan el lugar. En esta imagen, uno de ellos se acerca mientras una lancha navega por el lago: una postal donde se encuentran el paisaje y la naturaleza."
+    },
+
+    "potrero-de-los-sauces-pileta 4.jpeg": {
+      title: "Piscina 4 | La visita de un zorzal",
+      description: "Un zorzal disfruta del agua junto al borde de la caída infinita, en una escena que muestra cómo la naturaleza se acerca a la piscina."
+    },
+
+    "potrero-de-los-sauces-pileta 5.jpeg": {
+      title: "Piscina 5 | La magia de la piscina de noche",
+      description: "La piscina iluminada con todas sus luces LED encendidas crea una atmósfera especial para disfrutar del agua y del paisaje durante la noche."
+    }
+  };
+
+  const viewer = document.createElement("div");
+  viewer.style.cssText = "position:fixed;inset:0;background:#000e;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;overflow:auto";
+
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "Piscina y relax en Potrero de los Sauces";
+  img.style.cssText = "max-width:95%;max-height:65vh;object-fit:contain";
+
+  const title = document.createElement("h2");
+  title.textContent = customPoolPhotos[url].title;
+  title.style.cssText = "color:#c6ad7b;margin:20px 0 10px;text-align:center";
+
+  const description = document.createElement("p");
+  description.textContent = customPoolPhotos[url].description;
+  description.style.cssText = "color:white;max-width:650px;text-align:center;line-height:1.7;font-size:16px";
+
+  const close = document.createElement("button");
+  close.textContent = "✕ Cerrar";
+  close.style.cssText = "margin-top:20px;padding:10px 20px;background:#27352d;color:white;border:1px solid #c6ad7b;cursor:pointer";
+
+  viewer.appendChild(img);
+  viewer.appendChild(title);
+  viewer.appendChild(description);
+  viewer.appendChild(close);
+
+  close.addEventListener("click", function(event) {
+    event.stopPropagation();
+    viewer.remove();
+  });
+
+  viewer.addEventListener("click", function(event) {
+    if (event.target === viewer) {
+      viewer.remove();
+    }
+  });
+
+  document.body.appendChild(viewer);
+}
+</script>
 </body>
 </html>
