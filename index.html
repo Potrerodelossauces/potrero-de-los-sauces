@@ -435,9 +435,9 @@ const formatoPesos = new Intl.NumberFormat("es-AR",{style:"currency",currency:"A
  // COTIZACIÓN MANUAL DEL DÓLAR
  // =====================================
 
-let cotizacionMEP = 0;
-let dolarAplicado = 0;
-let cotizacionManual = TRUE;
+let cotizacionMEP = 1475;
+let dolarAplicado = 1475;
+let cotizacionManual = true;
 
 const formatoDolares = new Intl.NumberFormat("es-AR", {
   style: "currency",
@@ -446,7 +446,6 @@ const formatoDolares = new Intl.NumberFormat("es-AR", {
 });
 
 async function cargarCotizacionDolar() {
-  cotizacionMEP = 1475; // CAMBIAR AQUÍ LA COTIZACIÓN DEL DÓLAR
   dolarAplicado = cotizacionMEP;
   cotizacionManual = true;
 
