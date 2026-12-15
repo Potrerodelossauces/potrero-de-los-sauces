@@ -950,7 +950,9 @@ resultado.appendChild(detalle);
    "\nSalida: "+salidaTexto+
    "\nPersonas: "+personas+
    "\nNoches: "+noches+
-   "\nPrecio total estimado: "+formatoPesos.format(Number(precio.total_price))+
+   "\nPrecio total estimado: "+
+(dolarAplicado?formatoDolares.format(Number(precio.total_price)/dolarAplicado)+" · ":"")+
+formatoPesos.format(Number(precio.total_price))+
    "\nDescuento aplicado: "+Number(precio.discount_percent)+"%.";
 
   if(fechasOcupadas.length){
