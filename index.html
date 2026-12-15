@@ -532,7 +532,7 @@ async function cargarFechasEspeciales(){
  data.forEach(s=>{
   const item=document.createElement("div");item.className="admin-item";
   const texto=document.createElement("span");
-  let detalle=s.price_override!==null?"Precio fijo: "+formatoPesos.format(s.price_override):"Ajuste: "+s.adjustment_percent+"%";
+  let detalle=s.price_override!==null?"Precio fijo: "+formatoDolares.format(s.price_override):"Ajuste: "+s.adjustment_percent+"%";
   texto.textContent=s.special_date+" · "+(s.notes||"Fecha especial")+" · "+(s.guest_count===null?"Todas las cantidades":s.guest_count+" huéspedes")+" · "+detalle+" · Mínimo: "+s.minimum_nights+" noches"+(s.closed?" · CERRADA":"");
   const borrar=document.createElement("button");borrar.textContent="ELIMINAR";
   borrar.addEventListener("click",()=>eliminarRegistro("date_adjustments",s.id,cargarFechasEspeciales));
