@@ -1004,8 +1004,17 @@ document.getElementById("closeLogin").addEventListener("click",()=>{
 document.getElementById("checkin").addEventListener("change",()=>{
  const ingreso=document.getElementById("checkin").value;
  const salida=document.getElementById("checkout");
- salida.min=ingreso;
- if(salida.value && salida.value<=ingreso){
+
+ const siguienteDia=new Date(ingreso+"T12:00:00");
+ siguienteDia.setDate(siguienteDia.getDate()+1);
+
+ const minimo=siguienteDia.getFullYear()+"-"+
+ String(siguienteDia.getMonth()+1).padStart(2,"0")+"-"+
+ String(siguienteDia.getDate()).padStart(2,"0");
+
+ salida.min=minimo;
+
+ if(salida.value && salida.value<minimo){
   salida.value="";
  }
 });
