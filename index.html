@@ -417,7 +417,67 @@ let administrador = false;
 let bloqueoEditandoId = null;
 
 const formatoPesos = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
+// =====================================
+ // COTIZACIÓN DÓLAR MEP + 1,5%
+ // =====================================
 
+let cotizacionMEP = 0;
+let dolarAplicado = 0;
+let cotizacionManual = false;
+
+const formatoDolares = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 2
+});
+
+async function cargarCotizacionDolar() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("currency_settings")
+      .select("manual_rate,use_manual")
+      .eq("id", true)
+      .single();
+
+    if (error) throw error;
+
+    cotizacionManual = data.use_manual;
+
+    if (data.use_manual && Number(data.manual_rate) > 0) {
+      cotizacionMEP = Number(data.manual_rate);
+    } else {
+      const respuesta = await fetch(
+        "https://monedapi.ar/api/v2/usd/bolsa"
+      );
+
+      if (!respuesta.ok) {
+        throw new Error("No se pudo consultar el dólar MEP");
+      }
+
+      const cotizacion = await respuesta.json();
+
+      if (!cotizacion.sell || Number(cotizacion.sell) <= 0) {
+        throw new Error("Cotización MEP inválida");
+      }
+
+      cotizacionMEP = Number(cotizacion.sell);
+    }
+
+    dolarAplicado = cotizacionMEP * 1.015;
+
+    console.log("Dólar MEP:", cotizacionMEP);
+    console.log("Dólar aplicado + 1,5%:", dolarAplicado);
+
+  } catch (error) {
+    console.error("Error al cargar el dólar:", error);
+  }
+}
+
+function convertirADolares(precioARS) {
+  if (!dolarAplicado) return null;
+  return Number(precioARS) / dolarAplicado;
+}
+ 
 function mensaje(id,texto){
  document.getElementById(id).textContent=texto;
 }
