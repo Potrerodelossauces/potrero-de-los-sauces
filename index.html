@@ -468,9 +468,9 @@ async function cargarCotizacionDolar() {
     console.log("Dólar MEP:", cotizacionMEP);
     console.log("Dólar aplicado + 1,5%:", dolarAplicado);
 
-  } catch (error) {
-    console.error("Error al cargar el dólar:", error);
-  }
+  "\nPrecio total estimado: "+
+(dolarAplicado?formatoDolares.format(Number(precio.total_price)/dolarAplicado)+" · ":"")+
+formatoPesos.format(Number(precio.total_price))+
 }
 
 function convertirADolares(precioARS) {
