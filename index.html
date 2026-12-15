@@ -769,6 +769,7 @@ async function ingresarAdministrador(){
 
  await Promise.all([
   cargarTarifas(),
+  cargarCotizacionDolar();
   cargarTemporadas(),
   cargarFechasEspeciales(),
   cargarDescuentos(),
