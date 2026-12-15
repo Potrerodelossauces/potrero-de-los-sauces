@@ -463,10 +463,10 @@ async function cargarCotizacionDolar() {
       cotizacionMEP = Number(cotizacion.sell);
     }
 
-    dolarAplicado = cotizacionMEP * 1.015;
+    dolarAplicado = cotizacionMEP;
 
     console.log("Dólar MEP:", cotizacionMEP);
-    console.log("Dólar aplicado + 1,5%:", dolarAplicado);
+    console.log("Dólar utilizado:", dolarAplicado);
 
 } catch (error) {
   console.error("Error al cargar el dólar:", error);
