@@ -988,8 +988,34 @@ async function calcularEstadia(){
 
 document.getElementById("calculateButton").addEventListener("click",calcularEstadia);
 document.getElementById("saveRates").addEventListener("click",guardarTarifas);
- document.getElementById("saveCotizacionMEP").addEventListener("click",()=>{
+document.getElementById("saveCotizacionMEP").addEventListener("click", async()=>{
  const valor=Number(document.getElementById("cotizacionMEPInput").value);
+
+ if(!Number.isFinite(valor)||valor<=0){
+  mensaje("adminMessage","Ingresá una cotización MEP válida.");
+  return;
+ }
+
+ const {error}=await supabaseClient
+  .from("currency_settings")
+  .upsert({
+   id:true,
+   tasa_manual:valor,
+   use_manual:true
+  },{onConflict:"id"});
+
+ if(error){
+  console.error(error);
+  mensaje("adminMessage","Error al guardar la cotización.");
+  return;
+ }
+
+ cotizacionMEP=valor;
+ dolarAplicado=valor;
+ cotizacionManual=true;
+
+ mensaje("adminMessage","Cotización MEP guardada correctamente.");
+});
 
  if(!Number.isFinite(valor)||valor<=0){
   mensaje("adminMessage","Ingresá una cotización MEP válida.");
