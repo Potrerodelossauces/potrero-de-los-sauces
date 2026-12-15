@@ -276,6 +276,20 @@ h2{font-size:30px}
 <p class="note">Cada importe es el precio por noche de la casa completa para esa cantidad de personas.</p>
 <div class="admin-grid" id="ratesGrid"></div>
 <button class="admin-button" id="saveRates">GUARDAR TARIFAS</button>
+
+<div style="margin-top:20px">
+ <label for="cotizacionMEPInput">Cotización del dólar MEP (ARS por USD)</label>
+ <input
+  type="number"
+  id="cotizacionMEPInput"
+  min="1"
+  step="0.01"
+  placeholder="Ingresá la cotización del dólar MEP"
+ >
+ <button class="admin-button" id="saveCotizacionMEP">
+  GUARDAR COTIZACIÓN MEP
+ </button>
+</div>
 </div>
 
 <div class="admin-section">
