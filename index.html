@@ -796,9 +796,13 @@ async function calcularEstadia(){
  calcular.textContent="CONSULTANDO...";
  resultado.textContent="Calculando el precio y comprobando la disponibilidad...";
 
-try{
+ try{
   if(!dolarAplicado){
    await cargarCotizacionDolar();
+  }
+
+  if(!dolarAplicado || dolarAplicado<=0){
+   throw new Error("No hay una cotización MEP válida.");
   }
 
   const [cotizacion,disponibilidad]=await Promise.all([
@@ -837,28 +841,34 @@ try{
 
   resultado.innerHTML="";
 
-const subtotalARS=Number(precio.base_total);
-const totalARS=Number(precio.total_price);
+  const subtotalUSD=Number(precio.base_total);
+  const totalUSD=Number(precio.total_price);
+  const subtotalARS=subtotalUSD*dolarAplicado;
+  const totalARS=totalUSD*dolarAplicado;
 
-const resumen=document.createElement("div");
+  const resumen=document.createElement("div");
 
-resumen.innerHTML=
- "<strong>"+precio.nights+(Number(precio.nights)===1?" noche":" noches")+"</strong><br>"+
- "Huéspedes: <strong>"+personas+"</strong><br>"+
- "Subtotal: <strong>"+(dolarAplicado?formatoDolares.format(subtotalARS/dolarAplicado)+" · ":"")+formatoPesos.format(subtotalARS)+"</strong><br>"+
- "Descuento: <strong>"+Number(precio.discount_percent)+"%</strong><br>"+
- "Total estimado: <strong>"+(dolarAplicado?formatoDolares.format(totalARS/dolarAplicado)+" · ":"")+formatoPesos.format(totalARS)+"</strong>";
+  resumen.innerHTML=
+   "<strong>"+precio.nights+(Number(precio.nights)===1?" noche":" noches")+"</strong><br>"+
+   "Huéspedes: <strong>"+personas+"</strong><br>"+
+   "Subtotal: <strong>"+formatoDolares.format(subtotalUSD)+"</strong> · "+formatoPesos.format(subtotalARS)+"<br>"+
+   "Descuento: <strong>"+Number(precio.discount_percent)+"%</strong><br>"+
+   "Total estimado: <strong>"+formatoDolares.format(totalUSD)+"</strong> · "+formatoPesos.format(totalARS)+"<br>"+
+   "<small>Cotización del dólar MEP: "+formatoPesos.format(dolarAplicado)+"</small>";
 
-resultado.appendChild(resumen);
+  resultado.appendChild(resumen);
 
   if(Number(precio.discount_percent)>0){
-   const ahorro=Number(precio.base_total)-Number(precio.total_price);
-const detalle=document.createElement("p");
-detalle.className="note";
-detalle.textContent="Tu ahorro por estadía: "+
- (dolarAplicado?formatoDolares.format(ahorro/dolarAplicado)+" · ":"")+
- formatoPesos.format(ahorro);
-resultado.appendChild(detalle);
+   const ahorroUSD=subtotalUSD-totalUSD;
+   const ahorroARS=ahorroUSD*dolarAplicado;
+
+   const detalle=document.createElement("p");
+   detalle.className="note";
+   detalle.textContent="Tu ahorro por estadía: "+
+    formatoDolares.format(ahorroUSD)+" · "+
+    formatoPesos.format(ahorroARS);
+
+   resultado.appendChild(detalle);
   }
 
   const titulo=document.createElement("div");
@@ -917,9 +927,9 @@ resultado.appendChild(detalle);
    "\nSalida: "+salidaTexto+
    "\nPersonas: "+personas+
    "\nNoches: "+noches+
-   "\nPrecio total estimado: "+
-(dolarAplicado?formatoDolares.format(Number(precio.total_price)/dolarAplicado)+" · ":"")+
-formatoPesos.format(Number(precio.total_price))+
+   "\nPrecio total estimado: "+formatoDolares.format(totalUSD)+
+   "\nEquivalente en pesos: "+formatoPesos.format(totalARS)+
+   "\nCotización del dólar MEP: "+formatoPesos.format(dolarAplicado)+
    "\nDescuento aplicado: "+Number(precio.discount_percent)+"%.";
 
   if(fechasOcupadas.length){
