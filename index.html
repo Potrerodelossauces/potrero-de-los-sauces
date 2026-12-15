@@ -829,7 +829,11 @@ async function calcularEstadia(){
  calcular.textContent="CONSULTANDO...";
  resultado.textContent="Calculando el precio y comprobando la disponibilidad...";
 
- try{
+try{
+  if(!dolarAplicado){
+   await cargarCotizacionDolar();
+  }
+
   const [cotizacion,disponibilidad]=await Promise.all([
    supabaseClient.rpc("quote_stay",{
     p_check_in:ingresoTexto,
