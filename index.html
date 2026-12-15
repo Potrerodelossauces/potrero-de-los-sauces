@@ -446,11 +446,27 @@ const formatoDolares = new Intl.NumberFormat("es-AR", {
 });
 
 async function cargarCotizacionDolar() {
-  dolarAplicado = cotizacionMEP;
-  cotizacionManual = true;
+  try {
+    const { data, error } = await supabaseClient
+      .from("currency_settings")
+      .select("tasa_manual,use_manual")
+      .eq("id", true)
+      .single();
 
-  console.log("Cotización del dólar MEP:", dolarAplicado);
-}
+    if (error) throw error;
+
+    cotizacionManual = data.use_manual;
+
+    if (data.use_manual && Number(data.tasa_manual) > 0) {
+      cotizacionMEP = Number(data.tasa_manual);
+      dolarAplicado = cotizacionMEP;
+    }
+
+    console.log("Cotización del dólar MEP:", dolarAplicado);
+
+  } catch (error) {
+    console.error("Error al cargar cotización MEP:", error);
+  }
 }
 
 function convertirADolares(precioARS) {
