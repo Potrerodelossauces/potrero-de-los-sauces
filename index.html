@@ -886,10 +886,12 @@ resultado.appendChild(resumen);
 
   if(Number(precio.discount_percent)>0){
    const ahorro=Number(precio.base_total)-Number(precio.total_price);
-   const detalle=document.createElement("p");
-   detalle.className="note";
-   detalle.textContent="Tu ahorro por estadía: "+formatoPesos.format(ahorro);
-   resultado.appendChild(detalle);
+const detalle=document.createElement("p");
+detalle.className="note";
+detalle.textContent="Tu ahorro por estadía: "+
+ (dolarAplicado?formatoDolares.format(ahorro/dolarAplicado)+" · ":"")+
+ formatoPesos.format(ahorro);
+resultado.appendChild(detalle);
   }
 
   const titulo=document.createElement("div");
