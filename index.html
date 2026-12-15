@@ -472,7 +472,7 @@ function dibujarTarifas(){
   label.textContent=p+(p===1?" persona · por noche":" personas · por noche");
   const input=document.createElement("input");
   input.type="number";input.min="0";input.step="1";input.id="rate"+p;
-  input.placeholder="Precio en pesos";input.value=tarifas[p]??"";
+  input.placeholder="Precio en dólares (USD)";input.value=tarifas[p]??"";
   fila.append(label,input);grid.appendChild(fila);
  }
 }
@@ -484,7 +484,7 @@ async function guardarTarifas(){
   if(valor===""||!Number.isFinite(Number(valor))||Number(valor)<0){
    mensaje("adminMessage","Completá un precio válido para cada cantidad de personas.");return;
   }
-  registros.push({guest_count:p,price:Number(valor),currency:"ARS"});
+  registros.push({guest_count:p,price:Number(valor),currency:"USD"});
  }
  const {error}=await supabaseClient.from("nightly_rates").upsert(registros,{onConflict:"guest_count"});
  if(error){mensaje("adminMessage","Error al guardar tarifas: "+error.message);return;}
