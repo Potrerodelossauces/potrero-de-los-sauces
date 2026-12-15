@@ -870,14 +870,19 @@ try{
 
   resultado.innerHTML="";
 
-  const resumen=document.createElement("div");
-  resumen.innerHTML=
-   "<strong>"+precio.nights+(Number(precio.nights)===1?" noche":" noches")+"</strong><br>"+
-   "Huéspedes: <strong>"+personas+"</strong><br>"+
-   "Subtotal: <strong>"+formatoPesos.format(Number(precio.base_total))+"</strong><br>"+
-   "Descuento: <strong>"+Number(precio.discount_percent)+"%</strong><br>"+
-   "Total estimado: <strong>"+formatoPesos.format(Number(precio.total_price))+"</strong>";
-  resultado.appendChild(resumen);
+const subtotalARS=Number(precio.base_total);
+const totalARS=Number(precio.total_price);
+
+const resumen=document.createElement("div");
+
+resumen.innerHTML=
+ "<strong>"+precio.nights+(Number(precio.nights)===1?" noche":" noches")+"</strong><br>"+
+ "Huéspedes: <strong>"+personas+"</strong><br>"+
+ "Subtotal: <strong>"+(dolarAplicado?formatoDolares.format(subtotalARS/dolarAplicado)+" · ":"")+formatoPesos.format(subtotalARS)+"</strong><br>"+
+ "Descuento: <strong>"+Number(precio.discount_percent)+"%</strong><br>"+
+ "Total estimado: <strong>"+(dolarAplicado?formatoDolares.format(totalARS/dolarAplicado)+" · ":"")+formatoPesos.format(totalARS)+"</strong>";
+
+resultado.appendChild(resumen);
 
   if(Number(precio.discount_percent)>0){
    const ahorro=Number(precio.base_total)-Number(precio.total_price);
