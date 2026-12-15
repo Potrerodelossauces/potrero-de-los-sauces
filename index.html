@@ -971,6 +971,21 @@ async function calcularEstadia(){
 
 document.getElementById("calculateButton").addEventListener("click",calcularEstadia);
 document.getElementById("saveRates").addEventListener("click",guardarTarifas);
+ document.getElementById("saveCotizacionMEP").addEventListener("click",()=>{
+ const valor=Number(document.getElementById("cotizacionMEPInput").value);
+
+ if(!Number.isFinite(valor)||valor<=0){
+  mensaje("adminMessage","Ingresá una cotización MEP válida.");
+  return;
+ }
+
+ cotizacionMEP=valor;
+ dolarAplicado=valor;
+ cotizacionManual=true;
+
+ mensaje("adminMessage","Cotización del dólar MEP actualizada correctamente.");
+ console.log("Dólar MEP actualizado:",dolarAplicado);
+});
 document.getElementById("addSeason").addEventListener("click",agregarTemporada);
 document.getElementById("addSpecial").addEventListener("click",agregarFechaEspecial);
 document.getElementById("addDiscount").addEventListener("click",agregarDescuento);
