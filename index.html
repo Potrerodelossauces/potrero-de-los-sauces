@@ -449,7 +449,7 @@ async function cargarCotizacionDolar() {
   try {
     const { data, error } = await supabaseClient
       .from("currency_settings")
-      .select("tasa_manual,use_manual")
+      .select("manual_rate,use_manual")
       .eq("id", true)
       .single();
 
@@ -457,8 +457,8 @@ async function cargarCotizacionDolar() {
 
     cotizacionManual = data.use_manual;
 
-    if (data.use_manual && Number(data.tasa_manual) > 0) {
-      cotizacionMEP = Number(data.tasa_manual);
+    if (data.use_manual && Number(data.manual_rate) > 0) {
+      cotizacionMEP = Number(data.manual_rate);
       dolarAplicado = cotizacionMEP;
     }
 
