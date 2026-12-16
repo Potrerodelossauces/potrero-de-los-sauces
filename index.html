@@ -1006,10 +1006,12 @@ document.getElementById("saveCotizacionMEP").addEventListener("click", async()=>
     }, { onConflict: "id" });
 
   if (error) {
+    alert("ERROR DE SUPABASE: " + error.message);
     console.error(error);
-    mensaje("adminMessage", "Error al guardar la cotización: " + error.message);
     return;
-  }
+}
+
+alert("¡COTIZACIÓN GUARDADA CORRECTAMENTE!")
 
   cotizacionMEP = valor;
   dolarAplicado = valor;
