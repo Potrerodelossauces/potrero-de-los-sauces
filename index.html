@@ -1001,7 +1001,7 @@ document.getElementById("saveCotizacionMEP").addEventListener("click", async()=>
     .from("currency_settings")
     .upsert({
       id: true,
-      tasa_manual: valor,
+      manual_rate: valor,
       use_manual: true
     }, { onConflict: "id" });
 
